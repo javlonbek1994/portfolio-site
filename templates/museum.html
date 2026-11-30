@@ -1,81 +1,224 @@
-{% extends "base.html" %} {% block title %}Virtual muzey{% endblock %} {% block content %}
-Virtual Museum Pedagogy Lab
-Virtual muzey laboratoriyasi
-Bo‘lajak tarix o‘qituvchilarining tarixiy tafakkurini rivojlantirishga qaratilgan mahalliy va xalqaro virtual muzeylar, metodik topshiriqlar hamda diagnostik savollar majmuasi.
+{% extends "base.html" %}
 
-🎯 Pedagogik maqsad
-Talabalarda tarixiy manbani kuzatish, tahlil qilish, talqin etish va tarixiy xulosa chiqarish ko‘nikmalarini shakllantirish.
+{% block title %}Virtual muzey{% endblock %}
 
-🧠 Tarixiy tafakkur
-Sabab-oqibatni aniqlash, tarixiy dalillarni solishtirish, davr ruhini tushunish va mustaqil ilmiy fikr bildirish.
+{% block content %}
 
-📚 Metodik yondashuv
-Muammoli ta’lim, loyiha metodi, virtual ekskursiya, manba bilan ishlash va reflektiv tahlil texnologiyalari asosida tashkil etiladi.
+<section class="museum-page">
 
-Virtual muzeylar katalogi
-🏺
-Namangan viloyati tarixi va madaniyati davlat muzeyi
-Namangan vohasining tabiati, qadimgi tarixi, etnografiyasi va madaniy merosi.
+    <div class="museum-hero">
+        <span>Virtual Museum Pedagogy Lab</span>
+        <h1>Virtual muzey laboratoriyasi</h1>
+        <p>
+            Bo‘lajak tarix o‘qituvchilarining tarixiy tafakkurini rivojlantirishga
+            qaratilgan mahalliy va xalqaro virtual muzeylar, metodik topshiriqlar
+            hamda diagnostik savollar majmuasi.
+        </p>
+    </div>
 
-Topshiriq: Muzeyni 360° formatda aylanib chiqing, bitta eksponatni tanlab, uning Namangan tarixidagi o‘rnini tahlil qiling.
-Virtual ko‘rish →
-🏛️
-O‘zbekiston tarixi davlat muzeyi
-O‘zbekiston tarixi, madaniy meros va tarixiy eksponatlar.
+    <div class="museum-info-grid">
 
-Topshiriq: Eksponatni tanlang, uning tarixiy davri va ahamiyatini tahlil qiling.
-Virtual ko‘rish →
-⚔️
-Temuriylar tarixi davlat muzeyi
-Amir Temur va Temuriylar davriga oid tarixiy meros.
+        <div class="museum-info-card">
+            <h3>🎯 Pedagogik maqsad</h3>
+            <p>
+                Talabalarda tarixiy manbani kuzatish, tahlil qilish, talqin etish
+                va tarixiy xulosa chiqarish ko‘nikmalarini shakllantirish.
+            </p>
+        </div>
 
-Topshiriq: Temuriylar davri davlat boshqaruvi va madaniyatini izohlang.
-Virtual ko‘rish →
-📜
-Jadidlar merosi
-Jadidchilik harakati, milliy uyg‘onish va ma’rifatparvarlik.
+        <div class="museum-info-card">
+            <h3>🧠 Tarixiy tafakkur</h3>
+            <p>
+                Sabab-oqibatni aniqlash, tarixiy dalillarni solishtirish, davr
+                ruhini tushunish va mustaqil ilmiy fikr bildirish.
+            </p>
+        </div>
 
-Topshiriq: Jadidlarning ta’lim islohoti haqidagi qarashlarini tahlil qiling.
-Virtual ko‘rish →
-🎨
-Louvre Museum
-Jahon san’ati, sivilizatsiyalar tarixi va madaniy meros.
+        <div class="museum-info-card">
+            <h3>📚 Metodik yondashuv</h3>
+            <p>
+                Muammoli ta’lim, loyiha metodi, virtual ekskursiya, manba bilan
+                ishlash va reflektiv tahlil texnologiyalari asosida tashkil etiladi.
+            </p>
+        </div>
 
-Topshiriq: Bir eksponat misolida madaniyatlararo aloqalarni tushuntiring.
-Virtual ko‘rish →
-🌍
-British Museum
-Jahon xalqlari tarixi, arxeologiya va qadimgi sivilizatsiyalar.
+    </div>
 
-Topshiriq: Qadimgi sivilizatsiya eksponatini tanlab, tarixiy manba sifatida baholang.
-Virtual ko‘rish →
-🦖
-Smithsonian Natural History
-Tabiiy tarix, evolyutsiya, antropologiya va ilmiy kolleksiyalar.
+    <h2 class="museum-section-title">Virtual muzeylar katalogi</h2>
 
-Topshiriq: Insoniyat taraqqiyoti haqidagi eksponat asosida tarixiy xulosa yozing.
-Virtual ko‘rish →
-Metodik ishlash bosqichlari
-1
-Kuzatish
-Talaba eksponat, rasm, hujjat yoki tarixiy ob’ektni diqqat bilan kuzatadi.
+    <div class="museum-grid">
 
-2
-Tahlil
-Manbaning davri, muallifi, vazifasi va tarixiy mazmunini aniqlaydi.
+        <div class="museum-card">
+            <div class="museum-icon">🏺</div>
+            <h3>Namangan viloyati tarixi va madaniyati davlat muzeyi</h3>
+            <p>Namangan vohasining tabiati, qadimgi tarixi, etnografiyasi va madaniy merosi.</p>
 
-3
-Talqin
-Eksponatning tarixiy jarayondagi o‘rni va sabab-oqibat aloqasini izohlaydi.
+            <div class="museum-task">
+                <b>Topshiriq:</b>
+                Muzeyni 360° formatda aylanib chiqing, bitta eksponatni tanlab,
+                uning Namangan tarixidagi o‘rnini tahlil qiling.
+            </div>
 
-4
-Xulosa
-Tarixiy dalillar asosida mustaqil fikr va ilmiy xulosa shakllantiradi.
+            <a href="https://uzbekistan360.uz/ru/location/namangan-viloyat-ulkani-urganish-muzeji8vf?city=13"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="museum-btn">
+                Virtual ko‘rish →
+            </a>
+        </div>
 
-Diagnostik savollar
-Tanlangan eksponat qaysi tarixiy davrga tegishli?
-U qanday tarixiy muammoni tushunishga yordam beradi?
-Eksponat asosida qanday sabab-oqibat aloqasini ko‘rish mumkin?
-Ushbu manbaning ta’limiy va tarbiyaviy ahamiyati nimada?
-Bo‘lajak tarix o‘qituvchisi bu materialdan darsda qanday foydalanishi mumkin?
+        <div class="museum-card">
+            <div class="museum-icon">🏛️</div>
+            <h3>O‘zbekiston tarixi davlat muzeyi</h3>
+            <p>O‘zbekiston tarixi, madaniy meros va tarixiy eksponatlar.</p>
+
+            <div class="museum-task">
+                <b>Topshiriq:</b>
+                Eksponatni tanlang, uning tarixiy davri va ahamiyatini tahlil qiling.
+            </div>
+
+            <a href="https://www.google.com/search?q=O‘zbekiston+tarixi+davlat+muzeyi"
+               target="_blank"
+               class="museum-btn">
+                Virtual ko‘rish →
+            </a>
+        </div>
+
+        <div class="museum-card">
+            <div class="museum-icon">⚔️</div>
+            <h3>Temuriylar tarixi davlat muzeyi</h3>
+            <p>Amir Temur va Temuriylar davriga oid tarixiy meros.</p>
+
+            <div class="museum-task">
+                <b>Topshiriq:</b>
+                Temuriylar davri davlat boshqaruvi va madaniyatini izohlang.
+            </div>
+
+            <a href="https://www.google.com/search?q=Temuriylar+tarixi+davlat+muzeyi"
+               target="_blank"
+               class="museum-btn">
+                Virtual ko‘rish →
+            </a>
+        </div>
+
+        <div class="museum-card">
+            <div class="museum-icon">📜</div>
+            <h3>Jadidlar merosi</h3>
+            <p>Jadidchilik harakati, milliy uyg‘onish va ma’rifatparvarlik.</p>
+
+            <div class="museum-task">
+                <b>Topshiriq:</b>
+                Jadidlarning ta’lim islohoti haqidagi qarashlarini tahlil qiling.
+            </div>
+
+            <a href="https://www.google.com/search?q=Jadidlar+merosi+muzeyi"
+               target="_blank"
+               class="museum-btn">
+                Virtual ko‘rish →
+            </a>
+        </div>
+
+        <div class="museum-card">
+            <div class="museum-icon">🎨</div>
+            <h3>Louvre Museum</h3>
+            <p>Jahon san’ati, sivilizatsiyalar tarixi va madaniy meros.</p>
+
+            <div class="museum-task">
+                <b>Topshiriq:</b>
+                Bir eksponat misolida madaniyatlararo aloqalarni tushuntiring.
+            </div>
+
+            <a href="https://www.louvre.fr/en/online-tours"
+               target="_blank"
+               class="museum-btn">
+                Virtual ko‘rish →
+            </a>
+        </div>
+
+        <div class="museum-card">
+            <div class="museum-icon">🌍</div>
+            <h3>British Museum</h3>
+            <p>Jahon xalqlari tarixi, arxeologiya va qadimgi sivilizatsiyalar.</p>
+
+            <div class="museum-task">
+                <b>Topshiriq:</b>
+                Qadimgi sivilizatsiya eksponatini tanlab, tarixiy manba sifatida baholang.
+            </div>
+
+            <a href="https://www.britishmuseum.org/collection"
+               target="_blank"
+               class="museum-btn">
+                Virtual ko‘rish →
+            </a>
+        </div>
+
+        <div class="museum-card">
+            <div class="museum-icon">🦖</div>
+            <h3>Smithsonian Natural History</h3>
+            <p>Tabiiy tarix, evolyutsiya, antropologiya va ilmiy kolleksiyalar.</p>
+
+            <div class="museum-task">
+                <b>Topshiriq:</b>
+                Insoniyat taraqqiyoti haqidagi eksponat asosida tarixiy xulosa yozing.
+            </div>
+
+            <a href="https://naturalhistory.si.edu/visit/virtual-tour"
+               target="_blank"
+               class="museum-btn">
+                Virtual ko‘rish →
+            </a>
+        </div>
+
+    </div>
+
+    <div class="method-section">
+
+        <h2>Metodik ishlash bosqichlari</h2>
+
+        <div class="method-grid">
+
+            <div class="method-card">
+                <span>1</span>
+                <h3>Kuzatish</h3>
+                <p>Talaba eksponat, rasm, hujjat yoki tarixiy ob’ektni diqqat bilan kuzatadi.</p>
+            </div>
+
+            <div class="method-card">
+                <span>2</span>
+                <h3>Tahlil</h3>
+                <p>Manbaning davri, muallifi, vazifasi va tarixiy mazmunini aniqlaydi.</p>
+            </div>
+
+            <div class="method-card">
+                <span>3</span>
+                <h3>Talqin</h3>
+                <p>Eksponatning tarixiy jarayondagi o‘rni va sabab-oqibat aloqasini izohlaydi.</p>
+            </div>
+
+            <div class="method-card">
+                <span>4</span>
+                <h3>Xulosa</h3>
+                <p>Tarixiy dalillar asosida mustaqil fikr va ilmiy xulosa shakllantiradi.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="diagnostic-section">
+
+        <h2>Diagnostik savollar</h2>
+
+        <ol>
+            <li>Tanlangan eksponat qaysi tarixiy davrga tegishli?</li>
+            <li>U qanday tarixiy muammoni tushunishga yordam beradi?</li>
+            <li>Eksponat asosida qanday sabab-oqibat aloqasini ko‘rish mumkin?</li>
+            <li>Ushbu manbaning ta’limiy va tarbiyaviy ahamiyati nimada?</li>
+            <li>Bo‘lajak tarix o‘qituvchisi bu materialdan darsda qanday foydalanishi mumkin?</li>
+        </ol>
+
+    </div>
+
+</section>
+
 {% endblock %}
