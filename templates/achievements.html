@@ -1,312 +1,94 @@
-```html
-{% extends "base.html" %}
-
-{% block title %}Tadqiqotning ilmiy natijalari{% endblock %}
-
-{% block content %}
-
-<section class="ach-page">
-
-    <div class="ach-hero">
-        <span>Ilmiy faoliyat va tadqiqot natijalari</span>
-        <h1>Tadqiqotning ilmiy natijalari</h1>
-        <p>
-            Bo‘lajak tarix o‘qituvchilarining tarixiy tafakkurini muzey pedagogikasi
-            vositasida rivojlantirishga oid ilmiy maqolalar, konferensiyalar,
-            sertifikatlar, loyihalar va xalqaro akademik profillar.
-        </p>
-    </div>
-
-    <div class="ach-stats">
-        <div class="ach-stat-card">
-            <h2>2</h2>
-            <p>Ilmiy maqola</p>
-        </div>
-
-        <div class="ach-stat-card">
-            <h2>3</h2>
-            <p>Konferensiya</p>
-        </div>
-
-        <div class="ach-stat-card">
-            <h2>3</h2>
-            <p>Sertifikat</p>
-        </div>
-
-        <div class="ach-stat-card">
-            <h2>1</h2>
-            <p>Ilmiy loyiha</p>
-        </div>
-
-        <div class="ach-stat-card">
-            <h2>4</h2>
-            <p>Xalqaro profil</p>
-        </div>
-    </div>
-
-    <div class="ach-grid">
-
-        <div class="ach-card">
-            <div class="ach-icon">📄</div>
-
-            <h3>Ilmiy maqolalar</h3>
-
-            <ul>
-                <li>
-                    Methodology for Developing Historical Thinking Competence of
-                    Pre-service History Teachers Based on Museum Pedagogy
-                </li>
-
-                <li>
-                    Bo‘lajak tarix o‘qituvchilarida tarixiy tafakkurni
-                    rivojlantirishda muzey pedagogikasining pedagogik salohiyati
-                </li>
-            </ul>
-
-            <div class="dissertation-note">
-                <b>Dissertatsiyadagi o‘rni:</b>
-                tadqiqotning nazariy va metodik natijalari ilmiy maqolalar orqali
-                e’lon qilingan.
-            </div>
-
-            <a href="https://scholar.google.com/citations?user=zg-nl4wAAAAJ"
-               target="_blank"
-               class="ach-btn">
-                Maqolalarni ko‘rish →
-            </a>
-        </div>
-
-        <div class="ach-card">
-            <div class="ach-icon">🎤</div>
-
-            <h3>Konferensiyalar</h3>
-
-            <ul>
-                <li>Respublika ilmiy-amaliy konferensiyasi</li>
-                <li>Xalqaro ilmiy konferensiya</li>
-                <li>Ilmiy-amaliy seminarlar</li>
-            </ul>
-
-            <div class="dissertation-note">
-                <b>Dissertatsiyadagi o‘rni:</b>
-                tadqiqot natijalari ilmiy jamoatchilik muhokamasidan o‘tkazilgan
-                va aprobatsiya qilingan.
-            </div>
-
-            <a href="#aprobation" class="ach-btn">
-                Aprobatsiyani ko‘rish →
-            </a>
-        </div>
-
-        <div class="ach-card">
-            <div class="ach-icon">🏅</div>
-
-            <h3>Sertifikatlar</h3>
-
-            <ul>
-                <li>Malaka oshirish sertifikati</li>
-                <li>Ilmiy seminar sertifikati</li>
-                <li>Akademik rivojlanish sertifikatlari</li>
-            </ul>
-
-            <div class="dissertation-note">
-                <b>Dissertatsiyadagi o‘rni:</b>
-                kasbiy, metodik va ilmiy kompetensiyalarni rivojlantirishga
-                xizmat qiladi.
-            </div>
-
-            <a href="#documents" class="ach-btn">
-                Sertifikatlarni ko‘rish →
-            </a>
-        </div>
-
-        <div class="ach-card">
-            <div class="ach-icon">💡</div>
-
-            <h3>Ilmiy loyihalar</h3>
-
-            <p>
-                Muzey pedagogikasi, tarixiy tafakkur va raqamli ta’lim
-                texnologiyalariga oid tadqiqot loyihalari.
-            </p>
-
-            <div class="dissertation-note">
-                <b>Dissertatsiyadagi o‘rni:</b>
-                Virtual Museum Pedagogy Lab platformasi tadqiqot natijalarini
-                amaliyotga joriy etish vositasi sifatida ishlab chiqilgan.
-            </div>
-
-            <a href="/museum" class="ach-btn">
-                Platformani ko‘rish →
-            </a>
-        </div>
-
-    </div>
-
-    <div class="profile-section">
-
-        <h2>Xalqaro ilmiy profillar</h2>
-
-        <div class="profile-grid">
-
-            <a class="profile-card"
-               href="https://scholar.google.com/citations?user=zg-nl4wAAAAJ"
-               target="_blank">
-
-                <div class="profile-icon">🎓</div>
-
-                <h3>Google Scholar</h3>
-
-                <p>
-                    Maqolalar, iqtiboslar, h-index va ilmiy faoliyat ko‘rsatkichlari.
-                </p>
-
-                <div class="profile-btn">
-                    Profilni ochish →
-                </div>
-
-            </a>
-
-            <a class="profile-card"
-               href="https://orcid.org/0009-0005-6699-4380"
-               target="_blank">
-
-                <div class="profile-icon">🆔</div>
-
-                <h3>ORCID</h3>
-
-                <p>
-                    Xalqaro ilmiy identifikator va tadqiqotchi profili.
-                </p>
-
-                <div class="profile-btn">
-                    ORCID ochish →
-                </div>
-
-            </a>
-
-            <a class="profile-card"
-               href="https://www.researchgate.net/search.Search.html?query=Javlonbek%20Niyozov"
-               target="_blank">
-
-                <div class="profile-icon">🌐</div>
-
-                <h3>ResearchGate</h3>
-
-                <p>
-                    Ilmiy maqolalar, tadqiqotlar va akademik hamkorlik tarmog‘i.
-                </p>
-
-                <div class="profile-btn">
-                    ResearchGate →
-                </div>
-
-            </a>
-
-            <a class="profile-card"
-               href="https://www.scopus.com"
-               target="_blank">
-
-                <div class="profile-icon">📊</div>
-
-                <h3>Scopus</h3>
-
-                <p>
-                    Scopus bazasidagi indekslangan maqolalar va statistikalar.
-                </p>
-
-                <div class="profile-btn">
-                    Scopus ochish →
-                </div>
-
-            </a>
-
-        </div>
-
-    </div>
-
-    <div class="aprobation-section" id="aprobation">
-
-        <h2>Tadqiqot natijalarining aprobatsiyasi</h2>
-
-        <p>
-            Mazkur tadqiqot natijalari xalqaro va respublika ilmiy-amaliy
-            konferensiyalari, ilmiy seminarlar hamda metodik muhokamalarda
-            aprobatsiyadan o‘tkazilgan.
-        </p>
-
-        <div class="aprobation-grid">
-
-            <div class="aprobation-card">
-                <h3>3 ta</h3>
-                <p>Xalqaro ilmiy-amaliy konferensiya</p>
-            </div>
-
-            <div class="aprobation-card">
-                <h3>2 ta</h3>
-                <p>Respublika ilmiy-amaliy konferensiya</p>
-            </div>
-
-            <div class="aprobation-card">
-                <h3>Seminarlar</h3>
-                <p>Ilmiy va metodik muhokamalar</p>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="importance-section">
-
-        <h2>Ilmiy-amaliy ahamiyat</h2>
-
-        <p>
-            Virtual Museum Pedagogy Lab platformasi bo‘lajak tarix o‘qituvchilarining
-            tarixiy tafakkurini rivojlantirish, muzey pedagogikasi vositalaridan
-            samarali foydalanish, tarixiy manbalarni tahlil qilish va raqamli ta’lim
-            texnologiyalarini o‘quv jarayoniga integratsiya qilishga xizmat qiladi.
-        </p>
-
-        <p>
-            Ushbu sahifa dissertatsiya doirasida olingan ilmiy natijalarni,
-            ularning aprobatsiyasini va amaliy tatbiqini yagona elektron muhitda
-            aks ettirish uchun ishlab chiqilgan.
-        </p>
-
-    </div>
-
-    <div class="documents-section" id="documents">
-
-        <h2>Ilmiy hujjatlar va havolalar</h2>
-
-        <div class="documents-grid">
-
-            <a href="https://scholar.google.com/citations?user=zg-nl4wAAAAJ"
-               target="_blank"
-               class="document-card">
-                📄 Maqolalar profili
-            </a>
-
-            <a href="#"
-               class="document-card">
-                🏅 Sertifikatlar
-            </a>
-
-            <a href="#"
-               class="document-card">
-                🎤 Konferensiya materiallari
-            </a>
-
-            <a href="/museum"
-               class="document-card">
-                🏛️ Virtual muzey platformasi
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
+{% extends "base.html" %} {% block title %}Tadqiqotning ilmiy natijalari{% endblock %} {% block content %}
+Ilmiy faoliyat va tadqiqot natijalari
+Tadqiqotning ilmiy natijalari
+Bo‘lajak tarix o‘qituvchilarining tarixiy tafakkurini muzey pedagogikasi vositasida rivojlantirishga oid ilmiy maqolalar, konferensiyalar, sertifikatlar, loyihalar va xalqaro akademik profillar.
+
+2
+Ilmiy maqola
+
+3
+Konferensiya
+
+3
+Sertifikat
+
+1
+Ilmiy loyiha
+
+4
+Xalqaro profil
+
+📄
+Ilmiy maqolalar
+Methodology for Developing Historical Thinking Competence of Pre-service History Teachers Based on Museum Pedagogy
+Bo‘lajak tarix o‘qituvchilarida tarixiy tafakkurni rivojlantirishda muzey pedagogikasining pedagogik salohiyati
+Dissertatsiyadagi o‘rni: tadqiqotning nazariy va metodik natijalari ilmiy maqolalar orqali e’lon qilingan.
+Maqolalarni ko‘rish →
+🎤
+Konferensiyalar
+Respublika ilmiy-amaliy konferensiyasi
+Xalqaro ilmiy konferensiya
+Ilmiy-amaliy seminarlar
+Dissertatsiyadagi o‘rni: tadqiqot natijalari ilmiy jamoatchilik muhokamasidan o‘tkazilgan va aprobatsiya qilingan.
+Aprobatsiyani ko‘rish →
+🏅
+Sertifikatlar
+Malaka oshirish sertifikati
+Ilmiy seminar sertifikati
+Akademik rivojlanish sertifikatlari
+Dissertatsiyadagi o‘rni: kasbiy, metodik va ilmiy kompetensiyalarni rivojlantirishga xizmat qiladi.
+Sertifikatlarni ko‘rish →
+💡
+Ilmiy loyihalar
+Muzey pedagogikasi, tarixiy tafakkur va raqamli ta’lim texnologiyalariga oid tadqiqot loyihalari.
+
+Dissertatsiyadagi o‘rni: Virtual Museum Pedagogy Lab platformasi tadqiqot natijalarini amaliyotga joriy etish vositasi sifatida ishlab chiqilgan.
+Platformani ko‘rish →
+Xalqaro ilmiy profillar
+🎓
+Google Scholar
+Maqolalar, iqtiboslar, h-index va ilmiy faoliyat ko‘rsatkichlari.
+
+Profilni ochish →
+🆔
+ORCID
+Xalqaro ilmiy identifikator va tadqiqotchi profili.
+
+ORCID ochish →
+🌐
+ResearchGate
+Ilmiy maqolalar, tadqiqotlar va akademik hamkorlik tarmog‘i.
+
+ResearchGate →
+📊
+Scopus
+Scopus bazasidagi indekslangan maqolalar va statistikalar.
+
+Scopus ochish →
+Tadqiqot natijalarining aprobatsiyasi
+Mazkur tadqiqot natijalari xalqaro va respublika ilmiy-amaliy konferensiyalari, ilmiy seminarlar hamda metodik muhokamalarda aprobatsiyadan o‘tkazilgan.
+
+3 ta
+Xalqaro ilmiy-amaliy konferensiya
+
+2 ta
+Respublika ilmiy-amaliy konferensiya
+
+Seminarlar
+Ilmiy va metodik muhokamalar
+
+{% set gallery = [ ("muzey-mashgulot1.jpg", "Ko‘rgazma burchagini tashkil etish jarayoni"), ("muzey-mashgulot2.jpg", "Ko‘rgazma burchagida ilmiy-metodik materiallar taqdimoti"), ("muzey-mashgulot3.jpg", "Talabalarning tarixiy obidalar va xaritalar bilan tanishuvi"), ("muzey-mashgulot4.jpg", "Muzey mashg‘uloti: tarixiy hujjat tahlili va interaktiv muhokama"), ] %}
+Tadqiqot natijalarining amaliyotga joriy etilishi
+Muzey mashg‘uloti va ko‘rgazma burchagi
+📍 Namangan viloyati tarixi va madaniyati davlat muzeyi  ·  📅 30.06.2026
+Dissertatsiya doirasida ishlab chiqilgan ilmiy-metodik tavsiyalar asosida muzeyda maxsus ko‘rgazma burchagi tashkil etildi hamda tarix yo‘nalishi talabalari ishtirokida muzey mashg‘uloti o‘tkazildi. Mashg‘ulot “Auditoriya–Muzey–Auditoriya” didaktik sikli asosida tashkil etilib, talabalarning tarixiy manbalarni kuzatish, tahlil qilish, voqealarni o‘zaro bog‘lash va dalillarga asoslangan xulosa chiqarish ko‘nikmalarini rivojlantirishga qaratildi.
+
+{% for file, caption in gallery %} {% endfor %}
+Ilmiy-amaliy ahamiyat
+Virtual Museum Pedagogy Lab platformasi bo‘lajak tarix o‘qituvchilarining tarixiy tafakkurini rivojlantirish, muzey pedagogikasi vositalaridan samarali foydalanish, tarixiy manbalarni tahlil qilish va raqamli ta’lim texnologiyalarini o‘quv jarayoniga integratsiya qilishga xizmat qiladi.
+
+Ushbu sahifa dissertatsiya doirasida olingan ilmiy natijalarni, ularning aprobatsiyasini va amaliy tatbiqini yagona elektron muhitda aks ettirish uchun ishlab chiqilgan.
+
+Ilmiy hujjatlar va havolalar
+📄 Maqolalar profili 🏅 Sertifikatlar 🎤 Konferensiya materiallari 🏛️ Virtual muzey platformasi
 {% endblock %}
-```
