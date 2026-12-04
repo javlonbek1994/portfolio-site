@@ -455,6 +455,10 @@ def admin_delete(student_id):
     return redirect("/admin")
 
 
+from kahoot import register_kahoot
+register_kahoot(app, get_db)
+
+
 @app.route("/logout")
 @app.route("/admin/logout")
 def logout():
