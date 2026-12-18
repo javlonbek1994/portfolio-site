@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Test natijalari{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+
+    <div class="admin-hero">
+        <div>
+            <span class="admin-label">Muzey Lab · Onlayn test</span>
+            {% if row %}
+            <h1>{{ row.full_name }}</h1>
+            <p>{{ row.group_name or "" }} · {{ row.created_at }} · {{ row.correct }}/{{ row.total }} ({{ row.percent }}%)</p>
+            {% else %}
+            <h1>Dinshunoslik testi natijalari</h1>
+            <p>{{ rows|length }} ta natija{% if rows %} · o‘rtacha {{ avg }}%{% endif %} · test havolasi: <a href="/test">{{ request.host_url }}test</a></p>
+            {% endif %}
+        </div>
+        <a href="{% if session.get('role') == 'teacher' %}/teacher{% else %}/admin{% endif %}" class="admin-logout">Panelga qaytish</a>
+    </div>
+
+    {% if row %}
+    <section class="admin-card">
+        <p><a class="admin-btn small" href="/test/natijalar">← Barcha natijalar</a></p>
+        {% if wrong %}
+        <h2>Xato javoblar ({{ wrong|length }})</h2>
+        {% for w in wrong %}
+        <div style="border-left:4px solid #e6261f;background:#f6f7fb;border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;">
+            <strong>{{ w.q }}</strong>
+            <p style="margin:4px 0 0;color:#c0201a;">Talaba javobi: {{ w.y }}</p>
+            <p style="margin:4px 0 0;color:#00804a;">To‘g‘ri javob: {{ w.c }}</p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>Xato javob yo‘q.</p>
+        {% endif %}
+    </section>
+
+    {% else %}
+    <section class="admin-card">
+        <form method="GET" action="/test/natijalar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <label>Guruh:
+                <select name="guruh" onchange="this.form.submit()">
+                    <option value="">Hammasi</option>
+                    {% for g in groups %}<option value="{{ g }}" {% if g == group %}selected{% endif %}>{{ g }}</option>{% endfor %}
+                </select>
+            </label>
+            <a class="admin-btn small" href="/test/natijalar/csv{% if group %}?guruh={{ group|urlencode }}{% endif %}">Excel (CSV) yuklab olish</a>
+        </form>
+
+        {% if rows %}
+        <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;margin-top:12px;">
+            <tr>
+                <th style="text-align:left;padding:8px;">№</th>
+                <th style="text-align:left;padding:8px;">Familiya va ism</th>
+                <th style="text-align:left;padding:8px;">Guruh</th>
+                <th style="text-align:right;padding:8px;">Natija</th>
+                <th style="text-align:left;padding:8px;">Sana</th>
+                <th></th>
+            </tr>
+            {% for r in rows %}
+            <tr style="border-top:1px solid #e5e5e5;">
+                <td style="padding:8px;">{{ loop.index }}</td>
+                <td style="padding:8px;"><a href="/test/natijalar/{{ r.id }}">{{ r.full_name }}</a>{% if r.mode == 'xatolar' %} <small>(xatolarni qayta ishlash)</small>{% endif %}</td>
+                <td style="padding:8px;">{{ r.group_name or "" }}</td>
+                <td style="padding:8px;text-align:right;white-space:nowrap;"><strong>{{ r.percent }}%</strong> ({{ r.correct }}/{{ r.total }})</td>
+                <td style="padding:8px;white-space:nowrap;">{{ r.created_at }}</td>
+                <td style="padding:8px;">
+                    <form method="POST" action="/test/natijalar/{{ r.id }}/delete" onsubmit="return confirm('Bu natijani o‘chirasizmi?')">
+                        <button class="admin-btn small" type="submit">O‘chirish</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+        {% else %}
+        <p style="margin-top:12px;">Hali hech kim test ishlamagan.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+
+</div>
+{% endblock %}
