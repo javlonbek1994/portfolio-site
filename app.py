@@ -1,12 +1,32 @@
 from flask import Flask, render_template, request, redirect, session
 import sqlite3
 import os
+import re
 import pandas as pd
 
 app = Flask(__name__)
 app.secret_key = "muzeylab_secret_key"
 
 DB_NAME = "database.db"
+
+# Pasport (AB1234567) va JSHSHIR (14 raqam) hech qachon saqlanmaydi va ko'rsatilmaydi
+SHAXSIY = re.compile(r"\b[A-Z]{2}\s?-?\d{7}\b|\b\d{14}\b", re.I)
+
+
+def tozala(matn):
+    return SHAXSIY.sub("", str(matn or "")).strip()
+
+
+def shaxsiyni_ochir(conn):
+    ustunlar = ("name", "grade", "direction", "description")
+    for r in conn.execute("SELECT id, name, grade, direction, description FROM students").fetchall():
+        if any(SHAXSIY.search(str(r[u] or "")) for u in ustunlar):
+            conn.execute("UPDATE students SET name=?, grade=?, direction=?, description=? WHERE id=?",
+                         [tozala(r[u]) for u in ustunlar] + [r["id"]])
+    for r in conn.execute("SELECT id, full_name FROM users").fetchall():
+        if SHAXSIY.search(str(r["full_name"] or "")):
+            conn.execute("UPDATE users SET full_name=? WHERE id=?", (tozala(r["full_name"]), r["id"]))
+    conn.commit()
 
 
 def get_db():
@@ -131,6 +151,9 @@ def init_db():
 @app.before_request
 def before_request():
     init_db()
+    conn = get_db()
+    shaxsiyni_ochir(conn)
+    conn.close()
 
 
 @app.route("/")
@@ -341,6 +364,8 @@ def teacher():
 def admin_import():
     if session.get("role") != "admin":
         return redirect("/login")
+
+    return "Yuklash vaqtincha yopiq: shaxsiy ma'lumotlarni himoyalash uchun yangilanmoqda.", 503
 
     file = request.files.get("excel_file")
 
