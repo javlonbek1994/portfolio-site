@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Tarixiy-faktologik test{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/baholash">← Baholash majmuasi</a></p>
+<h1>Tarixiy-faktologik test</h1>
+<p class="lead">Mavzu: XX asr boshlarida maorif islohoti va jadidchilik. {{ savollar|length }} ta savol, har biriga bitta to‘g‘ri javob.</p>
+<div class="bh-box"><div id="q"></div>
+<div class="bh-act"><button class="bh-btn" type="button" id="chk">Natijani ko‘rish</button><a href="/baholash/portfolio">Portfolioni ochish</a></div>
+<p id="res" role="status" style="font-size:20px;font-weight:700"></p></div>
+</div></section>
+<script src="{{ url_for('static', filename='baholash.js') }}"></script>
+<script>
+(function(){
+  var S={{ savollar|tojson }}, box=document.getElementById('q');
+  S.forEach(function(s,i){
+    var w=document.createElement('div'); w.className='bh-q';
+    var p=document.createElement('p'); p.textContent=(i+1)+'. '+s.q; w.appendChild(p);
+    var a=s.options.map(function(t,j){return {t:t,ok:j===0};});
+    for(var k=a.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),x=a[k];a[k]=a[r];a[r]=x;}
+    a.forEach(function(o){
+      var l=document.createElement('label'), r=document.createElement('input');
+      r.type='radio'; r.name='q'+i; r.value=o.ok?'1':'0';
+      l.appendChild(r); l.appendChild(document.createTextNode(' '+o.t)); w.appendChild(l);
+    });
+    box.appendChild(w);
+  });
+  document.getElementById('chk').onclick=function(){
+    var n=0, bosh=0;
+    S.forEach(function(s,i){ if(!document.querySelector('input[name=q'+i+']:checked')) bosh++; });
+    var out=document.getElementById('res');
+    if(bosh){ out.textContent=bosh+' ta savolga javob belgilanmagan.'; return; }
+    S.forEach(function(s,i){
+      document.querySelectorAll('input[name=q'+i+']').forEach(function(r){
+        r.parentNode.className = r.value==='1' ? 'ok' : (r.checked?'no':'');
+        if(r.checked&&r.value==='1') n++;
+      });
+    });
+    BH.set('test',{n:n,jami:S.length});
+    out.textContent='To‘g‘ri javoblar: '+n+' / '+S.length+' ('+Math.round(n*100/S.length)+'%). Natija portfolioga saqlandi.';
+  };
+})();
+</script>
+{% endblock %}

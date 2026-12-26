@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Tajriba-sinov natijalari{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<h1>Tajriba-sinov natijalari</h1>
+<p class="lead">2023–2026-yillarda uchta pedagogika institutining 510 nafar talabasi qatnashdi: 298 nafari tajriba, 212 nafari nazorat guruhida. Tajriba guruhida yuqori darajadagi talabalar 12,8 foizdan 33,9 foizga yetdi, nazorat guruhida 13,2 foizdan 18,9 foizga.</p>
+
+<h2>Tarixiy tafakkur darajalari, foizda</h2>
+<div class="bh-box" style="margin-top:0">
+<div class="bh-key"><span><i class="y"></i>Yuqori</span><span><i class="o"></i>O‘rta</span><span><i class="p"></i>Past</span></div>
+{% for n, y, o, p, s in taqsimot %}
+<div class="bh-bar"><b>{{ n }}</b><div class="t">
+<span class="y" style="flex:{{ y }}" title="{{ s[0] }} nafar">{{ (y|string).replace('.', ',') }}</span>
+<span class="o" style="flex:{{ o }}" title="{{ s[1] }} nafar">{{ (o|string).replace('.', ',') }}</span>
+<span class="p" style="flex:{{ p }}" title="{{ s[2] }} nafar">{{ (p|string).replace('.', ',') }}</span></div></div>
+{% endfor %}</div>
+
+<h2>Institutlar kesimida</h2>
+<div class="bh-scroll"><table><tr><th>Institut</th><th>Guruh</th><th class="n">Talabalar</th><th class="n">Yuqori</th><th class="n">O‘rta</th><th class="n">Past</th><th class="n">O‘zlashtirish, %</th></tr>
+{% for r in otm %}<tr{% if r[0] == 'Jami' %} class="sum"{% endif %}><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td class="n">{{ r[2] }}</td><td class="n">{{ r[3] }} → {{ r[4] }}</td><td class="n">{{ r[5] }} → {{ r[6] }}</td><td class="n">{{ r[7] }} → {{ r[8] }}</td><td class="n">{{ r[9] }} → {{ r[10] }}</td></tr>{% endfor %}</table></div>
+<p class="bh-note">Sonlar: tajriba avvali → tajriba so‘ngi, talabalar soni. O‘zlashtirish: uch balli shkaladagi o‘rtacha ballning eng yuqori ballga nisbati.</p>
+
+<h2>Mezonlar bo‘yicha o‘zlashtirish</h2>
+<div class="bh-scroll"><table><tr><th>Mezon</th><th class="n">Tajriba, %</th><th class="n">Nazorat, %</th><th class="n">Farq, foiz punkti</th><th class="n">Styudent mezoni</th><th class="n">Pirson mezoni</th></tr>
+{% for m in mezon %}<tr><td><b>{{ m[0] }}</b></td><td class="n">{{ m[1] }} → {{ m[2] }}</td><td class="n">{{ m[3] }} → {{ m[4] }}</td><td class="n">{{ m[5] }}</td><td class="n">{{ m[6] }}</td><td class="n">{{ m[7] }}</td></tr>{% endfor %}</table></div>
+
+<h2>Statistik ishonchlilik</h2>
+<div class="bh-scroll"><table><tr><th>Ko‘rsatkich</th><th class="n">Tajriba avvali</th><th class="n">Tajriba so‘ngi</th><th class="n">Kritik qiymat</th></tr>
+<tr><td>O‘rtacha ball: tajriba / nazorat</td><td class="n">1,842 / 1,844</td><td class="n">2,215 / 1,948</td><td class="n">–</td></tr>
+<tr><td>Styudent mezoni</td><td class="n">0,04</td><td class="n">4,56</td><td class="n">1,96</td></tr>
+<tr><td>Pirson mezoni (χ²)</td><td class="n">0,03</td><td class="n">20,10</td><td class="n">5,99</td></tr>
+<tr><td>Ta’sir kuchi (Koen d)</td><td class="n">0,00</td><td class="n">0,41</td><td class="n">–</td></tr></table></div>
+<p class="bh-note">Tajriba boshida guruhlar teng bo‘lgan. Tajriba so‘ngidagi farq 0,05 ahamiyatlilik darajasida ishonchli. Manba: dissertatsiyaning 26–35-ilovalari.</p>
+<div class="bh-act"><a class="bh-btn" href="/baholash">Baholash majmuasi</a><a class="bh-btn alt" href="/achievements#gallery">Muzey mashg‘uloti suratlari</a></div>
+</div></section>
+{% endblock %}

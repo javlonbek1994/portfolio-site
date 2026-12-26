@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Tarixiy tafakkurni baholash{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<h1>Tarixiy tafakkurni baholash majmuasi</h1>
+<p class="lead">Test, manba tahlili, esse, refleksiv hisobot va portfolio bitta mezonlar tizimida. Topshiriq turlari, mezon va ballar dissertatsiyaning 21–23-ilovalariga asoslangan. Bu yerda ochiq namunaviy variant berilgan.</p>
+
+<div class="bh-grid">
+<a class="bh-card" href="/baholash/test"><span class="ic">✅</span><h3>Tarixiy-faktologik test</h3><p>Jadidchilik va maorif islohoti mavzusida {{ test_soni }} ta savol, natija darhol chiqadi.</p><span class="bh-tag">Mezon: kognitiv</span></a>
+{% for s, v in vositalar.items() %}
+<a class="bh-card" href="/baholash/{{ s }}"><span class="ic">{{ v.icon }}</span><h3>{{ v.nom }}</h3><p>{{ v.qisqa }}</p><span class="bh-tag">Mezon: {{ v.mezon|lower }}</span></a>
+{% endfor %}
+<a class="bh-card" href="/baholash/portfolio"><span class="ic">📁</span><h3>Elektron portfolio va rubrika</h3><p>Bajarilgan ishlar jamlanadi, 5 mezon bo‘yicha baholanadi va chop etiladi.</p><span class="bh-tag">Barcha mezonlar</span></a>
+</div>
+
+<h2>Baholash mezonlari</h2>
+<div class="bh-scroll"><table><tr><th>Mezon</th><th>Nima baholanadi</th></tr>
+{% for n, t in mezonlar %}<tr><td><b>{{ n }}</b></td><td>{{ t }}</td></tr>{% endfor %}</table></div>
+
+<h2>Har bir mezon uchun ball</h2>
+<div class="bh-scroll"><table><tr><th>Ball</th><th>Tavsif</th></tr>
+{% for b, t in ballar %}<tr><td><b>{{ b }}</b></td><td>{{ t }}</td></tr>{% endfor %}</table></div>
+
+<h2>Umumiy daraja</h2>
+<div class="bh-scroll"><table><tr><th>Daraja</th><th>Beshta mezon yig‘indisi</th><th>Tavsif</th></tr>
+{% for d, b, t in darajalar %}<tr><td><b>{{ d }}</b></td><td>{{ b }}</td><td>{{ t }}</td></tr>{% endfor %}</table></div>
+
+<div class="bh-act"><a class="bh-btn" href="/natijalar">Tajriba-sinov natijalari</a></div>
+</div></section>
+{% endblock %}

@@ -245,17 +245,17 @@ def diagnostic():
 
 @app.route("/diagnostic/source")
 def diagnostic_source():
-    return render_template("diagnostic_source.html")
+    return redirect("/baholash/besh-savol")
 
 
 @app.route("/diagnostic/thinking")
 def diagnostic_thinking():
-    return render_template("diagnostic_thinking.html")
+    return redirect("/baholash/sabab-oqibat")
 
 
 @app.route("/diagnostic/reflection")
 def diagnostic_reflection():
-    return render_template("diagnostic_reflection.html")
+    return redirect("/baholash/kundalik")
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -460,6 +460,9 @@ register_kahoot(app, get_db)
 
 from quiz import register_quiz
 register_quiz(app, get_db)
+
+from baholash import register_baholash
+register_baholash(app)
 
 
 @app.route("/logout")

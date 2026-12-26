@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Elektron portfolio{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/baholash">← Baholash majmuasi</a></p>
+<h1>Elektron portfolio</h1>
+<p class="lead" id="kim"></p>
+<div class="bh-box" id="ish"></div>
+<h2>Baholash rubrikasi</h2>
+<p>O‘qituvchi har bir mezonga 1–3 ball qo‘yadi, umumiy daraja o‘zi hisoblanadi.</p>
+<div class="bh-scroll bh-rub"><table><tr><th>Mezon</th><th>Ko‘rsatkich</th><th>Ball</th></tr>
+{% for n, t in mezonlar %}<tr><td><b>{{ n }}</b></td><td>{{ t }}</td><td>{% for b in (1,2,3) %}<label><input type="radio" data-m="{{ n }}" value="{{ b }}"> {{ b }}</label>{% endfor %}</td></tr>{% endfor %}
+</table></div>
+<p id="daraja" role="status" style="font-size:20px;font-weight:700"></p>
+<p class="bh-note">{% for b, t in ballar %}{{ b }} ball: {{ t|lower }}. {% endfor %}</p>
+<div class="bh-act"><button class="bh-btn" type="button" onclick="print()">Chop etish / PDF</button></div>
+</div></section>
+<script src="{{ url_for('static', filename='baholash.js') }}"></script>
+<script>
+(function(){
+  var V={{ vositalar|tojson }}, box=document.getElementById('ish'), bor=0;
+  function add(tag,txt,cls){ var e=document.createElement(tag); e.textContent=txt; if(cls) e.className=cls; box.appendChild(e); return e; }
+  document.getElementById('kim').textContent=BH.get('ism').v||'Bajarilgan topshiriqlar shu yerda jamlanadi.';
+  var t=BH.get('test'); if(t.jami){ bor++; add('h3','Tarixiy-faktologik test'); add('p','Natija: '+t.n+' / '+t.jami,'bh-out'); }
+  V.forEach(function(v){
+    var d=BH.get(v.slug); if(!v.fields.some(function(f){return d[f[0]];})) return;
+    bor++; add('h3',v.nom);
+    v.fields.forEach(function(f){ if(d[f[0]]){ add('b',f[1]); add('p',d[f[0]],'bh-out'); } });
+  });
+  if(!bor) add('p','Hali saqlangan ish yo‘q. Topshiriqni bajarib, “Portfolioga saqlash” tugmasini bosing.');
+  var rs=[].slice.call(document.querySelectorAll('.bh-rub input'));
+  rs.forEach(function(r){ r.name='m_'+r.dataset.m; });
+  function hisob(){
+    var c=rs.filter(function(r){return r.checked;}), s=c.reduce(function(a,r){return a+ +r.value;},0);
+    document.getElementById('daraja').textContent = c.length<5 ? c.length+' / 5 mezon baholandi' :
+      'Umumiy ball: '+s+' / 15. Daraja: '+(s>=13?'yuqori':s>=9?'o‘rta':'past');
+  }
+  rs.forEach(function(r){ r.onchange=hisob; }); hisob();
+})();
+</script>
+{% endblock %}

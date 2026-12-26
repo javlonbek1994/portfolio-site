@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ v.nom }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/baholash">← Baholash majmuasi</a></p>
+<h1>{{ v.nom }}</h1>
+<p class="lead">{{ v.vazifa }}</p>
+<form class="bh-box" id="f" onsubmit="return false">
+<label class="f" for="x_ism" style="margin-top:0">Ism-familiya va guruh</label>
+<input type="text" id="x_ism" name="ism" autocomplete="off">
+{% for k, q, h in v.fields %}
+<label class="f" for="x_{{ k }}">{{ q }}</label>{% if h %}<small>{{ h }}</small>{% endif %}
+<textarea id="x_{{ k }}" name="{{ k }}"{% if k == 'matn' %} class="big"{% endif %}></textarea>
+{% if k == 'matn' %}<small id="soz" aria-live="polite">0 so‘z</small>{% endif %}
+{% endfor %}
+<div class="bh-act"><button class="bh-btn" type="button" id="save">Portfolioga saqlash</button>
+<button class="bh-btn alt" type="button" onclick="print()">Chop etish / PDF</button>
+<a href="/baholash/portfolio">Portfolioni ochish</a><span id="msg" role="status"></span></div>
+<p class="bh-note noprint">Baholanadigan mezon: {{ v.mezon|lower }}. Javob shu qurilmadagi brauzerda saqlanadi. O‘qituvchiga topshirish uchun PDF qiling.</p>
+</form>
+</div></section>
+<script src="{{ url_for('static', filename='baholash.js') }}"></script>
+<script>
+(function(){
+  var f=document.getElementById('f'), slug={{ slug|tojson }}, d=BH.get(slug), els=f.querySelectorAll('input,textarea');
+  var ism=BH.get('ism').v||'';
+  els.forEach(function(e){ e.value=d[e.name]||(e.name==='ism'?ism:''); });
+  function soz(){ var m=f.elements.matn; if(m) document.getElementById('soz').textContent=(m.value.trim()?m.value.trim().split(/\s+/).length:0)+' so‘z'; }
+  soz(); f.addEventListener('input',soz);
+  document.getElementById('save').onclick=function(){
+    var o={}; els.forEach(function(e){ o[e.name]=e.value.trim(); });
+    BH.set('ism',{v:o.ism});
+    document.getElementById('msg').textContent=BH.set(slug,o)?'Saqlandi.':'Saqlanmadi: brauzer ruxsat bermadi. PDF qilib oling.';
+  };
+})();
+</script>
+{% endblock %}
