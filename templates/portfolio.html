@@ -30,9 +30,9 @@
 
         <div class="student-card">
 
-            <img src="{{ student.image }}" alt="{{ student.name }}">
+            {% if student.image %}<img src="{{ student.image }}" alt="{{ ism(student) }}">{% endif %}
 
-            <h3>{{ student.name }}</h3>
+            <h3>{{ ism(student) }}</h3>
 
             <p>
                 <strong>Guruh:</strong>
@@ -46,7 +46,7 @@
 
             <p>
                 <strong>Reyting:</strong>
-                {{ student.score }}
+                {{ student.score or "baholanmagan" }}
             </p>
 
             <a href="/student/{{ student.id }}" class="btn">

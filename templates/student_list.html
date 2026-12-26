@@ -17,11 +17,11 @@
         {% for s in students %}
         <div class="student-card">
 
-            <img src="{{ s.image }}" alt="{{ s.name }}">
+            {% if s.image %}<img src="{{ s.image }}" alt="{{ ism(s) }}">{% endif %}
 
 <div class="student-info">
 
-    <h3>{{ s.name }}</h3>
+    <h3>{{ ism(s) }}</h3>
 
     <p>
         <strong>Guruh:</strong> {{ s.grade }}

@@ -156,6 +156,16 @@ def before_request():
     conn.close()
 
 
+@app.context_processor
+def ism_yordamchi():
+    def ism(s):
+        """Ochiq sahifada ism o'rniga kod chiqadi."""
+        if session.get("role") in ("admin", "teacher"):
+            return s["name"]
+        return f"Talaba T-{s['id']:03d}"
+    return dict(ism=ism)
+
+
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -365,55 +375,49 @@ def admin_import():
     if session.get("role") != "admin":
         return redirect("/login")
 
-    return "Yuklash vaqtincha yopiq: shaxsiy ma'lumotlarni himoyalash uchun yangilanmoqda.", 503
-
     file = request.files.get("excel_file")
 
     if not file:
         return redirect("/admin")
 
-    df = pd.read_excel(file)
+    df = pd.read_excel(file, dtype=str).fillna("")
+
+    def ustun(*belgilar):
+        for u in df.columns:
+            nom = re.sub(r"[^a-z]", "", str(u).lower())
+            if any(b in nom for b in belgilar):
+                return u
+        return None
+
+    # Faqat F.I.Sh., guruh va yo'nalish olinadi. Pasport, ID, telefon va
+    # boshqa ustunlar o'qilmaydi. Ball qo'yilmaydi (0 = baholanmagan).
+    ism = ustun("fish", "fio", "ismi", "familiya")
+    guruh = ustun("akademikguruh") or ustun("guruh")
+    yonalish = ustun("yonalish", "yunalish")
+
+    if ism is None or guruh is None:
+        return "Faylda F.I.Sh. va guruh ustunlari topilmadi. Sarlavhalar birinchi qatorda bo'lsin.", 400
 
     conn = get_db()
+    bor = {(r["name"], r["grade"]) for r in conn.execute("SELECT name, grade FROM students")}
 
-    for index, row in df.iterrows():
-        full_name = str(row.iloc[0]).strip()
-        group_name = str(row.iloc[1]).strip()
-        direction = str(row.iloc[2]).strip()
-
-        username = f"talaba{index + 1:03d}"
-        password = "123456"
-
+    for _, row in df.iterrows():
+        nom, gr = tozala(row[ism]), tozala(row[guruh])
+        if not nom or (nom, gr) in bor:
+            continue
+        bor.add((nom, gr))
         conn.execute("""
             INSERT INTO students
             (name, grade, direction, works, score, image, description)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (
-            full_name,
-            group_name,
-            direction,
-            0,
-            80,
-            "",
-            f"Login: {username}"
-        ))
-
-        conn.execute("""
-            INSERT OR IGNORE INTO users
-            (username, password, role, full_name)
-            VALUES (?, ?, ?, ?)
-        """, (
-            username,
-            password,
-            "student",
-            full_name
-        ))
+            VALUES (?, ?, ?, 0, 0, '', '')
+        """, (nom, gr, tozala(row[yonalish]) if yonalish is not None else ""))
 
     conn.commit()
     conn.close()
 
     return redirect("/admin")
-    
+
+
 @app.route("/admin/add", methods=["POST"])
 def admin_add():
     if session.get("role") != "admin":

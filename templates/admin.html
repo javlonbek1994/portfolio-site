@@ -49,7 +49,7 @@
 
         <section class="admin-card upload-card">
             <h2>Excel orqali talabalarni yuklash</h2>
-            <p class="muted">.xlsx yoki .xls formatdagi faylni tanlang.</p>
+            <p class="muted">.xlsx fayl. F.I.Sh., guruh va yo‘nalish olinadi, pasport va telefon ustunlari o‘qilmaydi.</p>
 
             <form method="POST" action="/admin/import" enctype="multipart/form-data">
                 <label class="upload-box">
@@ -92,7 +92,7 @@
                             <td>{{ s.grade }}</td>
                             <td>{{ s.direction }}</td>
                             <td>{{ s.works }}</td>
-                            <td><span class="score-badge">{{ s.score }}</span></td>
+                            <td><span class="score-badge">{{ s.score or "–" }}</span></td>
                             <td class="actions">
                                 <a class="admin-btn small" href="/student/{{ s.id }}">Ko‘rish</a>
 
