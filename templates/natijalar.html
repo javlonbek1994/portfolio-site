@@ -25,12 +25,27 @@
 <div class="bh-scroll"><table><tr><th>Mezon</th><th class="n">Tajriba, %</th><th class="n">Nazorat, %</th><th class="n">Farq, foiz punkti</th><th class="n">Styudent mezoni</th><th class="n">Pirson mezoni</th></tr>
 {% for m in mezon %}<tr><td><b>{{ m[0] }}</b></td><td class="n">{{ m[1] }} → {{ m[2] }}</td><td class="n">{{ m[3] }} → {{ m[4] }}</td><td class="n">{{ m[5] }}</td><td class="n">{{ m[6] }}</td><td class="n">{{ m[7] }}</td></tr>{% endfor %}</table></div>
 
+<h2>Mezonlar bo‘yicha talabalar soni</h2>
+<div class="bh-scroll"><table><tr><th rowspan="2">Mezon</th><th colspan="3">Tajriba guruhi, 298 nafar</th><th colspan="3">Nazorat guruhi, 212 nafar</th></tr>
+<tr><th class="n">Yuqori</th><th class="n">O‘rta</th><th class="n">Past</th><th class="n">Yuqori</th><th class="n">O‘rta</th><th class="n">Past</th></tr>
+{% for m in mezon_son %}<tr{% if loop.last %} class="sum"{% endif %}><td><b>{{ m[0] }}</b></td>{% for i in (1,3,5,7,9,11) %}<td class="n">{{ m[i] }} → {{ m[i+1] }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+
 <h2>Statistik ishonchlilik</h2>
 <div class="bh-scroll"><table><tr><th>Ko‘rsatkich</th><th class="n">Tajriba avvali</th><th class="n">Tajriba so‘ngi</th><th class="n">Kritik qiymat</th></tr>
 <tr><td>O‘rtacha ball: tajriba / nazorat</td><td class="n">1,842 / 1,844</td><td class="n">2,215 / 1,948</td><td class="n">–</td></tr>
 <tr><td>Styudent mezoni</td><td class="n">0,04</td><td class="n">4,56</td><td class="n">1,96</td></tr>
 <tr><td>Pirson mezoni (χ²)</td><td class="n">0,03</td><td class="n">20,10</td><td class="n">5,99</td></tr>
 <tr><td>Ta’sir kuchi (Koen d)</td><td class="n">0,00</td><td class="n">0,41</td><td class="n">–</td></tr></table></div>
+<h2>Guruhlar ichidagi o‘zgarish</h2>
+<div class="bh-scroll"><table><tr><th rowspan="2">Institut</th><th colspan="2">Tajriba guruhi</th><th colspan="2">Nazorat guruhi</th></tr>
+<tr><th class="n">Styudent</th><th class="n">Pirson</th><th class="n">Styudent</th><th class="n">Pirson</th></tr>
+{% for r in ichki %}<tr{% if loop.last %} class="sum"{% endif %}><td>{{ r[0] }}</td>{% for i in (1,2,3,4) %}<td class="n">{{ r[i] }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<p class="bh-note">Tajriba guruhlarida o‘zgarish ishonchli, nazorat guruhlarida ishonchli emas.</p>
+
+<h2>Institutlar bo‘yicha guruhlararo farq</h2>
+<div class="bh-scroll"><table><tr><th>Institut</th><th class="n">Styudent mezoni</th><th class="n">Pirson mezoni</th><th class="n">Koen d</th></tr>
+{% for r in otm_stat %}<tr><td>{{ r[0] }}</td>{% for i in (1,2,3) %}<td class="n">{{ r[i] }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<p class="bh-note">Urganchda tanlanma kichik, shu sababli Pirson mezoni 5,99 dan past; Styudent mezoni bo‘yicha farq ishonchli.</p>
 <p class="bh-note">Tajriba boshida guruhlar teng bo‘lgan. Tajriba so‘ngidagi farq 0,05 ahamiyatlilik darajasida ishonchli. Manba: dissertatsiyaning 26–35-ilovalari.</p>
 <div class="bh-act"><a class="bh-btn" href="/baholash">Baholash majmuasi</a><a class="bh-btn alt" href="/achievements#gallery">Muzey mashg‘uloti suratlari</a></div>
 </div></section>

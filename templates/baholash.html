@@ -11,8 +11,15 @@
 {% for s, v in vositalar.items() %}
 <a class="bh-card" href="/baholash/{{ s }}"><span class="ic">{{ v.icon }}</span><h3>{{ v.nom }}</h3><p>{{ v.qisqa }}</p><span class="bh-tag">Mezon: {{ v.mezon|lower }}</span></a>
 {% endfor %}
+<a class="bh-card" href="/baholash/kuzatuv"><span class="ic">📋</span><h3>Pedagogik kuzatuv kartasi</h3><p>O‘qituvchi mashg‘ulot davomida talaba faoliyatini qayd etadi.</p><span class="bh-tag">Mezon: faoliyatli</span></a>
 <a class="bh-card" href="/baholash/portfolio"><span class="ic">📁</span><h3>Elektron portfolio va rubrika</h3><p>Bajarilgan ishlar jamlanadi, 5 mezon bo‘yicha baholanadi va chop etiladi.</p><span class="bh-tag">Barcha mezonlar</span></a>
 </div>
+
+<h2>Interaktiv topshiriqlar</h2>
+<div class="bh-grid" style="margin-top:0">
+{% for s, v in topshiriqlar.items() %}
+<a class="bh-card" href="/baholash/{{ s }}"><span class="ic">{{ v.icon }}</span><h3>{{ v.nom }}</h3><p>{{ v.qisqa }}</p><span class="bh-tag">Mezon: {{ v.mezon|lower }}</span></a>
+{% endfor %}</div>
 
 <h2>Baholash mezonlari</h2>
 <div class="bh-scroll"><table><tr><th>Mezon</th><th>Nima baholanadi</th></tr>
@@ -26,6 +33,6 @@
 <div class="bh-scroll"><table><tr><th>Daraja</th><th>Beshta mezon yig‘indisi</th><th>Tavsif</th></tr>
 {% for d, b, t in darajalar %}<tr><td><b>{{ d }}</b></td><td>{{ b }}</td><td>{{ t }}</td></tr>{% endfor %}</table></div>
 
-<div class="bh-act"><a class="bh-btn" href="/natijalar">Tajriba-sinov natijalari</a></div>
+<div class="bh-act"><a class="bh-btn" href="/natijalar">Tajriba-sinov natijalari</a><a class="bh-btn alt" href="/metodika">Metodika</a></div>
 </div></section>
 {% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Pedagogik kuzatuv kartasi{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/baholash">← Baholash majmuasi</a></p>
+<h1>Pedagogik kuzatuv kartasi</h1>
+<p class="lead">Kvest, rekonstruksiya va interaktiv topshiriqlar vaqtida to‘ldiriladi. Karta saqlanmaydi, PDF qilib oling.</p>
+<div class="bh-box"><label class="f" for="t" style="margin-top:0">Talaba kodi, guruh, sana</label><input type="text" id="t">
+<label class="f" for="m">Mashg‘ulot mavzusi va joyi</label><input type="text" id="m"></div>
+<h2>Kuzatuv</h2>
+<div class="bh-scroll"><table><tr><th>Mezon</th><th>Ko‘rsatkich</th><th>Ball</th><th>Izoh</th></tr>
+{% for n, t in mezonlar %}<tr><td><b>{{ n }}</b></td><td>{{ t }}</td><td style="white-space:nowrap">{% for b in (1,2,3) %}<label><input type="radio" name="k_{{ n }}" value="{{ b }}"> {{ b }}</label> {% endfor %}</td><td><input type="text" aria-label="{{ n }}: izoh"></td></tr>{% endfor %}</table></div>
+<div class="bh-act"><button class="bh-btn" type="button" onclick="print()">Chop etish / PDF</button></div>
+</div></section>
+{% endblock %}

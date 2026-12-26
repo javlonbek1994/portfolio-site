@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Metodika{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<h1>“Auditoriya–Muzey–Auditoriya” metodikasi</h1>
+<p class="lead">Muzey tashrifi alohida ekskursiya emas. Auditoriyada savol qo‘yiladi, muzeyda dalil yig‘iladi, auditoriyada xulosa himoya qilinadi.</p>
+<h2>Didaktik sikl</h2>
+<div class="bh-scroll"><table><tr><th>Bosqich</th><th>Talaba</th><th>O‘qituvchi va muzey pedagogi</th><th>Mezon</th></tr>
+{% for r in sikl %}<tr><td><b>{{ r[0] }}</b></td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td></tr>{% endfor %}</table></div>
+<h2>Platforma bilan ishlash tartibi</h2>
+<div class="bh-box" style="margin-top:0"><ol style="margin:0;padding-left:22px">{% for a in algoritm %}<li>{{ a }}</li>{% endfor %}</ol></div>
+<h2>Namunaviy ssenariy: jadidchilik</h2>
+<div class="bh-scroll"><table>{% for a, b in ssenariy %}<tr><td><b>{{ a }}</b></td><td>{{ b }}</td></tr>{% endfor %}</table></div>
+<h2>Muzeydagi manba topshiriqlari</h2>
+<div class="bh-scroll"><table><tr><th>Manba</th><th>Asosiy savol</th><th>Mahsulot</th></tr>
+{% for r in manba %}<tr><td><b>{{ r[0] }}</b></td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>{% endfor %}</table></div>
+<p class="bh-note">Manba: dissertatsiyaning 2.2-, 3.2-paragraflari, 11-, 13- va 24-ilovalari.</p>
+<div class="bh-act"><a class="bh-btn" href="/baholash">Topshiriqlarni bajarish</a><a class="bh-btn alt" href="/museum">Virtual muzey</a></div>
+</div></section>
+{% endblock %}

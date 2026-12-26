@@ -153,10 +153,89 @@ TAQSIMOT = [  # nom, yuqori, o'rta, past (foiz), sonlar
 ]
 
 
+# Dissertatsiyaning 10-, 16- va 24-ilovalaridagi interaktiv faoliyat turlari
+RAQAMLI = ("raqamli", "Raqamli tasvir asl eksponatdan nimasi bilan farq qiladi?", "Qaysi ma’lumot (o‘lcham, og‘irlik, material, orqa tomoni) yo‘qolishi mumkin?")
+TOPSHIRIQLAR = {
+    "argument": {
+        "nom": "Tarixiy argumentatsiya", "mezon": "Tahliliy, refleksiv", "icon": "⚖️",
+        "qisqa": "Tezis, dalil, qarshi fikr va xulosadan iborat argument qurish.",
+        "vazifa": "Bahsli savol: jadidchilik asosan ma’rifiy harakat bo‘lganmi yoki ijtimoiy-siyosiy harakatmi? Bir pozitsiyani tanlab himoya qiling. Qoida: har bir fikr – bitta dalil.",
+        "fields": [("tezis", "Tezis", "Pozitsiyangiz, bitta gap"), ("dalil", "Dalillar", "Kamida ikkita, manbasi bilan"), ("qarshi", "Eng kuchli qarshi fikr", "Boshqa pozitsiya vakili nima der edi?"), ("javob", "Qarshi fikrga javob", ""), ("xulosa", "Xulosa", "Dalillar bu xulosani qay darajada tasdiqlaydi?")],
+    },
+    "rekonstruksiya": {
+        "nom": "Tarixiy rekonstruksiya", "mezon": "Faoliyatli, kognitiv", "icon": "🏗️",
+        "qisqa": "Eksponat asosida davr manzarasini qayta tiklash.",
+        "vazifa": "Virtual muzeydan bitta eksponat tanlang va u ishlatilgan muhitni qayta tiklang. Dalilga tayangan qismni taxmindan ajrating.",
+        "fields": [("eksponat", "Eksponat", "Nomi, davri, muzey"), ("muhit", "U qayerda va qanday ishlatilgan?", ""), ("aniq", "Dalil bilan tasdiqlangan qism", "Har biriga manba ko‘rsating"), ("taxmin", "Taxminiy qism", "Nima uchun shunday deb o‘ylaysiz?"), RAQAMLI],
+    },
+    "storitelling": {
+        "nom": "Storitelling: eksponat hikoyasi", "mezon": "Empatik, faoliyatli", "icon": "📖",
+        "qisqa": "Eksponat nomidan dalilli tarixiy hikoya yozish.",
+        "vazifa": "Eksponatni hikoyachi qilib, 200–300 so‘zlik hikoya yozing. Hikoyadagi har bir tarixiy tafsilot manbaga tayanishi kerak.",
+        "fields": [("eksponat", "Eksponat", "Nomi, davri, muzey"), ("reja", "Hikoya rejasi", "Boshlanishi, burilish nuqtasi, yakuni"), ("matn", "Hikoya matni", ""), ("dalil", "Tafsilotlar manbasi", "Qaysi tafsilot qayerdan olindi, qaysi biri badiiy to‘qima?"), RAQAMLI],
+    },
+    "kvest": {
+        "nom": "Muzey-kvest", "mezon": "Faoliyatli, kognitiv", "icon": "🗺️",
+        "qisqa": "Virtual muzey zallari bo‘ylab to‘rt bekatli izlanish.",
+        "vazifa": "Virtual muzeyni oching va bekatlarni ketma-ket bajaring. Har bekatda eksponat nomini va uni nega tanlaganingizni yozing. Keyingi bekatga oldingisini asoslagandan keyin o‘ting.",
+        "fields": [("b1", "1-bekat. Eng qadimgi eksponatni toping", "Davrini qaysi belgidan bildingiz?"), ("b2", "2-bekat. Hunarmandchilikka oid buyumni toping", "Kim va nima uchun ishlatgan?"), ("b3", "3-bekat. Yozuvi bor manbani toping", "Yozuv nimani bildiradi, nimani bildirmaydi?"), ("b4", "4-bekat. Ta’lim yoki ma’rifatga oid manbani toping", "Oldingi bekatlar bilan qanday bog‘lanadi?"), ("zanjir", "Yakun: to‘rt eksponatni xronologik zanjirga tering", "Zanjir qanday o‘zgarishni ko‘rsatadi?")],
+    },
+    "muammoli": {
+        "nom": "Muammoli vaziyat", "mezon": "Tahliliy, empatik", "icon": "❓",
+        "qisqa": "Bir-biriga zid ikki manbani sharhlash.",
+        "vazifa": "Vaziyat: bir manba yangi usul maktabini olqishlaydi, boshqasi uni qoralaydi. Ikkalasi ham bir davrda yozilgan. Siz tadqiqotchisiz.",
+        "fields": [("kim", "Mualliflar kim bo‘lishi mumkin?", "Ularning manfaati va auditoriyasi"), ("zid", "Zidlikning sababi", ""), ("umumiy", "Ikkala manba qaysi faktda bir xil?", ""), ("uchinchi", "Qaysi uchinchi manba yordam beradi?", "Nega aynan shu manba?"), ("yechim", "Sizning xulosangiz", "Ishonch darajasini ham yozing")],
+    },
+    "mikro-ssenariy": {
+        "nom": "Mikrodars ssenariysi", "mezon": "Refleksiv, faoliyatli", "icon": "🎓",
+        "qisqa": "Muzey materiali asosida maktab darsini loyihalash.",
+        "vazifa": "O‘rgangan mavzuingiz bo‘yicha muzey bilan bog‘langan 15 daqiqalik mikrodars tuzing.",
+        "fields": [("mavzu", "Mavzu va sinf", ""), ("savol", "Muammoli savol", ""), ("eksponat", "Ishlatiladigan eksponatlar", ""), ("varaq", "O‘quvchilar uchun topshiriq varag‘i", "“Ko‘raman – O‘ylayman – So‘rayman” tuzilmasidan foydalaning"), ("mezon", "Baholash mezonlari", "Yuqori, o‘rta va quyi daraja uchun")],
+    },
+}
+BARCHA = {**VOSITALAR, **TOPSHIRIQLAR}
+
+SIKL = [
+    ("1. Auditoriya: tayyorlov", "Muammoli savolni tushunish, “manbaga besh savol” sxemasini sinash, gipoteza tuzish", "Muammoli vaziyat yaratish, topshiriq varag‘i va rubrika bilan tanishtirish", "Kognitiv, tahliliy"),
+    ("2. Muzey: tadqiqot", "Eksponatni kuzatish, boshqa manbalar bilan qiyoslash, dalillar jadvalini to‘ldirish, kvest", "Savollar bilan yo‘naltirish, tayyor xulosa bermaslik, kuzatuv kartasini to‘ldirish", "Tahliliy, empatik, faoliyatli"),
+    ("3. Auditoriya: umumlashtirish", "Dalilni argumentga aylantirish, debat, esse yoki loyiha, refleksiv kundalik, mikro-ssenariy", "Muhokamani boshqarish, rubrika bo‘yicha fikr bildirish, portfolioni tahlil qilish", "Faoliyatli, refleksiv"),
+]
+SSENARIY = [
+    ("Mavzu", "XX asr boshlarida maorif islohoti va jadidchilik: ta’lim orqali jamiyatni o‘zgartirish g‘oyasi"),
+    ("Ta’lim maqsadi", "Jadidchilik va maorif islohotlariga oid manbalarni tahlil qilish hamda dalillangan xulosa chiqarish"),
+    ("Asosiy muammo", "Jadidlar maorifni isloh qilish orqali jamiyatni qanday o‘zgartirishni ko‘zlagan?"),
+    ("Muzey resurslari", "Fotosuratlar, darslik va alifbolar, gazeta-jurnallar, shaxsiy hujjatlar, ma’muriy materiallar"),
+    ("Ta’lim shakli", "Auditoriya mashg‘uloti, muzey tadqiqoti, yakuniy seminar"),
+    ("Metodlar", "Manba tahlili, qiyosiy tahlil, muammoli savol, munozara, loyiha"),
+    ("Yakuniy mahsulot", "Dalillangan tarixiy xulosa va mikrodars ssenariysi"),
+]
+MANBA_TOPSHIRIQ = [
+    ("Jadid maktabi fotosurati", "Fotosurat ta’lim jarayonining qaysi jihatlarini aks ettiradi?", "Vizual tahlil varaqasi"),
+    ("Jadid darsligi yoki alifbo", "O‘quv mazmunida qanday yangiliklar ko‘rinadi?", "Darslik tahlili"),
+    ("Gazeta yoki jurnal", "Matbuot maorif islohoti g‘oyalarini qanday yoritgan?", "Matbuot manbasi tahlili"),
+    ("Ma’muriy hujjat yoki tanqidiy maqola", "Islohotlarga nisbatan qanday munosabat ifodalangan?", "Qiyosiy tahlil yozuvi"),
+]
+ALGORITM = ["Virtual ekspozitsiya va raqamli manbalar bilan tanishish", "Manbaning kelib chiqishi, davri va kontekstini aniqlash", "Bir nechta manbani qiyoslash, ishonchliligini tekshirish", "Muammoli savol va interaktiv topshiriq asosida talqin qilish", "Natijani umumlashtirish, refleksiya va metodik ishlanma"]
+
+MEZON_SON = [  # 34-ilova: TG yu, o', p (avval, so'ng); NG yu, o', p
+    ("Kognitiv", 40, 104, 174, 158, 84, 36, 29, 42, 122, 120, 61, 50),
+    ("Tahliliy", 37, 100, 177, 162, 84, 36, 27, 39, 124, 122, 61, 51),
+    ("Empatik", 36, 98, 173, 159, 89, 41, 26, 38, 123, 121, 63, 53),
+    ("Faoliyatli", 39, 102, 176, 161, 83, 35, 30, 41, 121, 119, 61, 52),
+    ("Refleksiv", 38, 101, 175, 160, 85, 37, 28, 40, 125, 123, 59, 49),
+    ("Umumiy daraja", 38, 101, 175, 160, 85, 37, 28, 40, 123, 121, 61, 51),
+]
+ICHKI = [  # 33-ilova
+    ("Namangan DPI", "3,15", "9,37", "0,72", "0,67"), ("Andijon DPI", "5,42", "27,83", "1,27", "1,83"),
+    ("Urganch DPI", "3,41", "11,04", "0,79", "0,64"), ("Jami", "7,16", "48,11", "1,66", "3,03"),
+]
+OTM_STAT = [("Namangan DPI", "2,54", "6,21", "0,46"), ("Andijon DPI", "2,92", "8,41", "0,37"), ("Urganch DPI", "2,36", "5,42", "0,44")]
+
+
 def register_baholash(app):
     @app.route("/baholash")
     def baholash():
-        return render_template("baholash.html", vositalar=VOSITALAR, mezonlar=MEZONLAR,
+        return render_template("baholash.html", vositalar=VOSITALAR, topshiriqlar=TOPSHIRIQLAR, mezonlar=MEZONLAR,
                                ballar=BALLAR, darajalar=DARAJALAR, test_soni=len(TEST))
 
     @app.route("/baholash/test")
@@ -167,17 +246,27 @@ def register_baholash(app):
     @app.route("/baholash/portfolio")
     def baholash_portfolio():
         vositalar = [{"slug": s, "nom": v["nom"], "fields": [[k, q] for k, q, _ in v["fields"]]}
-                     for s, v in VOSITALAR.items()]
+                     for s, v in BARCHA.items()]
         return render_template("baholash_portfolio.html", vositalar=vositalar,
                                mezonlar=MEZONLAR, ballar=BALLAR, test_soni=len(TEST))
 
     @app.route("/baholash/<slug>")
     def baholash_vosita(slug):
-        v = VOSITALAR.get(slug)
+        v = BARCHA.get(slug)
         if v is None:
             abort(404)
         return render_template("baholash_vosita.html", slug=slug, v=v)
 
     @app.route("/natijalar")
     def natijalar():
-        return render_template("natijalar.html", otm=OTM, mezon=MEZON_NATIJA, taqsimot=TAQSIMOT)
+        return render_template("natijalar.html", otm=OTM, mezon=MEZON_NATIJA, taqsimot=TAQSIMOT,
+                               mezon_son=MEZON_SON, ichki=ICHKI, otm_stat=OTM_STAT)
+
+    @app.route("/metodika")
+    def metodika():
+        return render_template("metodika.html", sikl=SIKL, ssenariy=SSENARIY,
+                               manba=MANBA_TOPSHIRIQ, algoritm=ALGORITM)
+
+    @app.route("/baholash/kuzatuv")
+    def kuzatuv():
+        return render_template("kuzatuv.html", mezonlar=MEZONLAR)
