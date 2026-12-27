@@ -8,9 +8,13 @@ Tarixiy tafakkurni baholash majmuasi va tajriba-sinov natijalari.
   /natijalar             - tajriba-sinov natijalari
 
 Mazmun dissertatsiyaning 21-35-ilovalariga asoslangan. Talaba javoblari
-serverga yuborilmaydi, uning o'z brauzerida saqlanadi (localStorage).
+uning o'z brauzerida saqlanadi, portfolio sahifasida o'qituvchiga yuboriladi (ishlar.py).
 """
+import os
+
 from flask import abort, render_template
+
+from dissertatsiya import ILOVALAR
 
 MEZONLAR = [
     ("Kognitiv", "Tarixiy voqea-hodisalarni xronologik, sabab-oqibat va kontekstual jihatdan anglash; eksponatning tarixiy mazmunini aniqlash."),
@@ -231,6 +235,14 @@ ICHKI = [  # 33-ilova
 ]
 OTM_STAT = [("Namangan DPI", "2,54", "6,21", "0,46"), ("Andijon DPI", "2,92", "8,41", "0,37"), ("Urganch DPI", "2,36", "5,42", "0,44")]
 
+ILOVA_BOLIM = [
+    ("Nazariy asos", (1, 2, 3)),
+    ("Metodika va texnologiyalar", (4, 5, 8, 10, 16, 17)),
+    ("Jadidchilik mavzusidagi ssenariy", (11, 12, 13, 14)),
+    ("Baholash va diagnostika", (6, 7, 9, 15, 18)),
+    ("Tajriba-sinovning tashkil etilishi", (19, 20, 25)),
+]
+
 
 def register_baholash(app):
     @app.route("/baholash")
@@ -248,7 +260,8 @@ def register_baholash(app):
         vositalar = [{"slug": s, "nom": v["nom"], "fields": [[k, q] for k, q, _ in v["fields"]]}
                      for s, v in BARCHA.items()]
         return render_template("baholash_portfolio.html", vositalar=vositalar,
-                               mezonlar=MEZONLAR, ballar=BALLAR, test_soni=len(TEST))
+                               mezonlar=MEZONLAR, ballar=BALLAR, test_soni=len(TEST),
+                               yuborish=bool(os.environ.get("DB_PATH") and os.environ.get("ADMIN_PASSWORD")))
 
     @app.route("/baholash/<slug>")
     def baholash_vosita(slug):
@@ -266,6 +279,10 @@ def register_baholash(app):
     def metodika():
         return render_template("metodika.html", sikl=SIKL, ssenariy=SSENARIY,
                                manba=MANBA_TOPSHIRIQ, algoritm=ALGORITM)
+
+    @app.route("/ilovalar")
+    def ilovalar():
+        return render_template("ilovalar.html", bolimlar=ILOVA_BOLIM, ilova=ILOVALAR)
 
     @app.route("/baholash/kuzatuv")
     def kuzatuv():

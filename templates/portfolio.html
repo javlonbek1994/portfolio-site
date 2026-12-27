@@ -41,7 +41,7 @@
 
             <p>
                 <strong>Portfolio ishlari:</strong>
-                {{ student.works }}
+                {{ student.works + soni.get(student.id, 0) }}
             </p>
 
             <p>

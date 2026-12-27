@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dissertatsiya jadvallari{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<h1>Dissertatsiya jadvallari</h1>
+<p class="lead">Metodika, topshiriqlar va baholash mezonlari dissertatsiya ilovalaridagi matn bilan berilgan. Jadvalni ochish uchun nomini bosing.</p>
+{% for nom, raqamlar in bolimlar %}<h2>{{ nom }}</h2>
+{% for r in raqamlar %}{% set j = ilova[r] %}<details class="bh-il" id="ilova-{{ r }}"><summary><span>{{ r }}-ilova</span> {{ j.nom }}</summary>
+<div class="bh-scroll"><table><tr>{% for h in j.bosh %}<th>{{ h }}</th>{% endfor %}</tr>
+{% for q in j.qator %}<tr{% if q[0] == 'Jami' %} class="sum"{% endif %}>{% for x in q %}<td>{% if loop.first %}<b>{{ x }}</b>{% else %}{{ x }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</table></div></details>
+{% endfor %}{% endfor %}
+<p class="bh-note">26–35-ilovalar “Natijalar” sahifasida berilgan.</p>
+<div class="bh-act"><a class="bh-btn" href="/metodika">Metodika</a><a class="bh-btn alt" href="/baholash">Baholash majmuasi</a><a class="bh-btn alt" href="/natijalar">Natijalar</a></div>
+</div></section>
+{% endblock %}

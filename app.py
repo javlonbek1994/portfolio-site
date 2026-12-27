@@ -2,12 +2,41 @@ from flask import Flask, render_template, request, redirect, session
 import sqlite3
 import os
 import re
+import secrets
+import time
 import pandas as pd
 
-app = Flask(__name__)
-app.secret_key = "muzeylab_secret_key"
+from baholash import MEZONLAR
+from ishlar import baho, ish_sonlari, jadvallar, register_ishlar, talaba_ishlari
 
-DB_NAME = "database.db"
+app = Flask(__name__)
+
+# Render'da: DB_PATH=/var/data/database.db (doimiy disk), ADMIN_PASSWORD=<yangi parol>
+DB_NAME = os.environ.get("DB_PATH") or "database.db"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+
+
+def maxfiy_kalit():
+    """Sessiya kaliti bazaning yonida, faylda saqlanadi, kodda turmaydi."""
+    if not os.environ.get("DB_PATH"):
+        return os.environ.get("SECRET_KEY") or "muzeylab_secret_key"
+    yol = DB_NAME + ".key"
+    try:
+        fd = os.open(yol, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w") as f:
+            f.write(secrets.token_hex(32))
+    except FileExistsError:
+        pass
+    for _ in range(50):
+        with open(yol) as f:
+            kalit = f.read()
+        if len(kalit) == 64:
+            return kalit
+        time.sleep(0.1)
+    raise RuntimeError("Sessiya kaliti o'qilmadi")
+
+
+app.secret_key = maxfiy_kalit()
 
 # Pasport (AB1234567) va JSHSHIR (14 raqam) hech qachon saqlanmaydi va ko'rsatilmaydi
 SHAXSIY = re.compile(r"\b[A-Z]{2}\s?-?\d{7}\b|\b\d{14}\b", re.I)
@@ -110,6 +139,13 @@ def init_db():
 
         conn.commit()
 
+    if ADMIN_PASSWORD:
+        conn.execute("UPDATE users SET password=? WHERE role IN ('admin', 'teacher') AND password<>?",
+                     (ADMIN_PASSWORD, ADMIN_PASSWORD))
+        conn.commit()
+
+    jadvallar(conn)
+
     count = conn.execute(
         "SELECT COUNT(*) FROM students"
     ).fetchone()[0]
@@ -121,10 +157,10 @@ def init_db():
             VALUES (?, ?, ?, ?, ?, ?, ?)
         """, (
             "Aliyev Muhammad",
-            "Tarix yo‘nalishi",
+            "Namuna",
             "Pedagogik portfel",
-            12,
-            90,
+            0,
+            0,
             "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80",
             "Tarixiy tafakkur va muzey pedagogikasi bo‘yicha faol talaba."
         ))
@@ -135,10 +171,10 @@ def init_db():
             VALUES (?, ?, ?, ?, ?, ?, ?)
         """, (
             "Karimova Madina",
-            "Tarix yo‘nalishi",
+            "Namuna",
             "Akademik yutuqlar",
-            9,
-            86,
+            0,
+            0,
             "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
             "Madaniy meros va tarixiy manbalar bilan ishlash bo‘yicha portfolio yuritadi."
         ))
@@ -175,8 +211,9 @@ def home():
 def portfolio():
     conn = get_db()
     students = conn.execute("SELECT * FROM students ORDER BY id DESC").fetchall()
+    soni = ish_sonlari(conn)
     conn.close()
-    return render_template("portfolio.html", students=students)
+    return render_template("portfolio.html", students=students, soni=soni)
 
 
 @app.route("/student")
@@ -195,12 +232,15 @@ def student_detail(student_id):
         "SELECT * FROM students WHERE id = ?",
         (student_id,)
     ).fetchone()
-    conn.close()
 
     if student is None:
+        conn.close()
         return "Talaba topilmadi", 404
 
-    return render_template("student.html", student=student)
+    ishlar, b = talaba_ishlari(conn, student_id), baho(conn, student_id)
+    conn.close()
+    return render_template("student.html", student=student, ishlar=ishlar, baho=b, mezonlar=MEZONLAR,
+                           xodim=session.get("role") in ("admin", "teacher"))
 
 
 @app.route("/student-dashboard")
@@ -477,6 +517,9 @@ def admin_delete(student_id):
         "DELETE FROM students WHERE id = ?",
         (student_id,)
     )
+    # id qayta ishlatilsa, eski ishlar yangi talabaga o'tib ketmasin
+    conn.execute("UPDATE ishlar SET student_id = NULL WHERE student_id = ?", (student_id,))
+    conn.execute("DELETE FROM baholar WHERE student_id = ?", (student_id,))
 
     conn.commit()
     conn.close()
@@ -492,6 +535,8 @@ register_quiz(app, get_db)
 
 from baholash import register_baholash
 register_baholash(app)
+
+register_ishlar(app, get_db, tozala)
 
 
 @app.route("/logout")
