@@ -6,6 +6,9 @@
 <p class="noprint"><a href="/baholash">← Baholash majmuasi</a></p>
 <h1>{{ v.nom }}</h1>
 <p class="lead">{{ v.vazifa }}</p>
+{% if eks %}<div class="ek-juft">{% for x in eks %}<figure><a href="/eksponatlar/{{ x.slug }}" target="_blank"><img src="{{ x.rasm }}" alt="{{ x.nom }}"></a><figcaption><b>{{ x.nom }}</b><br>{{ x.sana }}. {{ x.joy }}</figcaption></figure>{% endfor %}</div>
+{% elif slug in ('korish', 'qiyoslash', 'besh-savol', 'rekonstruksiya', 'storitelling', 'kvest') %}<p class="noprint"><a href="/eksponatlar">Raqamli to‘plamdan eksponat tanlash →</a></p>{% endif %}
+<p id="yangi" class="bh-note noprint" hidden>Bu yangi eksponat uchun bo‘sh varaq. Avvalgi javobingiz saqlangan, yangisini saqlasangiz, uning o‘rnini egallaydi. Kerak bo‘lsa, avval <a href="/baholash/portfolio">portfoliodan</a> PDF qilib oling.</p>
 <form class="bh-box" id="f" onsubmit="return false">
 <label class="f" for="x_ism" style="margin-top:0">Ism-familiya va guruh</label>
 <input type="text" id="x_ism" name="ism" autocomplete="off">
@@ -19,12 +22,18 @@
 <a href="/baholash/portfolio">Portfolioni ochish</a><span id="msg" role="status"></span></div>
 <p class="bh-note noprint">Baholanadigan mezon: {{ v.mezon|lower }}. Javob shu qurilmadagi brauzerda saqlanadi. Keyin portfolio sahifasidan o‘qituvchiga topshirasiz.</p>
 </form>
+{% if namuna %}<h2 class="noprint">Namunaviy javoblar va ularning bahosi</h2>
+<details class="bh-il noprint"><summary>Avval o‘zingiz yozing, keyin solishtiring</summary><div class="bh-box" style="padding:18px">
+<p style="margin-top:0">Manba: <a href="{{ namuna.havola }}">{{ namuna.manba }}</a>. Savol: “{{ namuna.savol }}”</p>
+{% for b, j, i in namuna.javoblar %}<p><b>{{ b }} ball.</b> {{ j }}<br><small>Izoh: {{ i }}</small></p>{% endfor %}
+<p class="bh-note">Bu metodik namuna, haqiqiy talaba ishi emas.</p></div></details>{% endif %}
 </div></section>
 <script src="{{ url_for('static', filename='baholash.js') }}"></script>
 <script>
 (function(){
   var f=document.getElementById('f'), slug={{ slug|tojson }}, d=BH.get(slug), els=f.querySelectorAll('input,textarea');
-  var ism=BH.get('ism').v||'';
+  var ism=BH.get('ism').v||'', tan={{ eks|map(attribute='nom')|join('; ')|tojson }}, tk=f.elements.eksponat||f.elements.manba;
+  if(tan&&tk&&(d[tk.name]||'').indexOf(tan)!==0){ if(d[tk.name]) document.getElementById('yangi').hidden=false; var yo={}; yo[tk.name]=tan+{{ (' (' ~ eks|map(attribute='sana')|join('; ') ~ ')')|tojson }}; d=yo; }
   els.forEach(function(e){ e.value=d[e.name]||(e.name==='ism'?ism:''); });
   function soz(){ var m=f.elements.matn; if(m) document.getElementById('soz').textContent=(m.value.trim()?m.value.trim().split(/\s+/).length:0)+' so‘z'; }
   soz(); f.addEventListener('input',soz);

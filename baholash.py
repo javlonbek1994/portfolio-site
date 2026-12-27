@@ -10,6 +10,7 @@ Tarixiy tafakkurni baholash majmuasi va tajriba-sinov natijalari.
 Mazmun dissertatsiyaning 21-35-ilovalariga asoslangan. Talaba javoblari
 uning o'z brauzerida saqlanadi, portfolio sahifasida o'qituvchiga yuboriladi (ishlar.py).
 """
+from eksponatlar import tanlangan
 from flask import abort, render_template
 
 from baza import YUBORISH
@@ -22,6 +23,16 @@ MEZONLAR = [
     ("Faoliyatli", "Real va virtual ekspozitsiya bilan mustaqil ishlash; muzey materiallari asosida xulosa va argument yaratish."),
     ("Refleksiv", "O‘z fikrini dalillar bilan asoslash; o‘z tarixiy bilish faoliyatini tanqidiy baholash."),
 ]
+
+# Metodik namuna: talaba ishi emas
+NAMUNA = {"besh-savol": {
+    "manba": "Hikmatli yozuvli idish, Samarqand, X asr", "havola": "/eksponatlar/hikmatli-idish",
+    "savol": "Nimaga dalil bo‘ladi va nimaga dalil bo‘lolmaydi?",
+    "javoblar": [
+        (3, "Idish X asr Samarqandida sopolga yozuv tushirish hunari bo‘lganiga dalil. Bunday idishlarda malham saqlangani boshqa manbalardan ma’lum, ammo aynan shu idishda nima bo‘lganini u isbotlamaydi. Buni tekshirish uchun ichidagi qoldiq tahlili yoki topilgan joyi haqidagi hisobot kerak.", "Dalil taxmindan ajratilgan, cheklov aytilgan va tekshirish yo‘li ko‘rsatilgan."),
+        (2, "Idish Samarqandda sopol buyumlar yasalganini ko‘rsatadi. Unda dori saqlangan. Uning egasi kim bo‘lganini bilmaymiz.", "Dalil bor, cheklov ham bor. Lekin “dori saqlangan” degan fikr aniq fakt qilib yozilgan va manbasi yo‘q."),
+        (1, "Idish juda qadimiy va chiroyli. U Samarqand boy shahar bo‘lganini ko‘rsatadi.", "Xulosa idishning o‘zidan kelib chiqmaydi, cheklov aytilmagan."),
+    ]}}
 
 MOSLIK = [
     ("Kognitiv", "Kognitiv"),
@@ -166,6 +177,18 @@ TAQSIMOT = [  # nom, yuqori, o'rta, past (foiz), sonlar
 # Dissertatsiyaning 10-, 16- va 24-ilovalaridagi interaktiv faoliyat turlari
 RAQAMLI = ("raqamli", "Raqamli tasvir asl eksponatdan nimasi bilan farq qiladi?", "Qaysi ma’lumot (o‘lcham, og‘irlik, material, orqa tomoni) yo‘qolishi mumkin?")
 TOPSHIRIQLAR = {
+    "korish": {
+        "nom": "Ko‘raman – O‘ylayman – So‘rayman", "mezon": "Tahliliy, faoliyatli", "icon": "🖼️",
+        "qisqa": "Eksponatni bosqichma-bosqich kuzatish: belgi, taxmin, savol.",
+        "vazifa": "Raqamli to‘plamdan yoki muzeydan bitta eksponat tanlang. Avval ko‘ringanini yozing, keyin taxmin qiling, oxirida uni qanday tekshirishni belgilang.",
+        "fields": [("eksponat", "Eksponat", "Nomi, davri, muzey"), ("koraman", "Ko‘raman", "Tashqi belgilari, materiali, yozuvi, holati. Taxmin yozmang"), ("oylayman", "O‘ylayman", "Vazifasi, yaratilish sharoiti, kimga tegishli bo‘lgani haqidagi taxmin"), ("sorayman", "So‘rayman", "Taxminni tekshirish uchun qanday qo‘shimcha manba kerak?")],
+    },
+    "qiyoslash": {
+        "nom": "Ikki manbani solishtirish", "mezon": "Kognitiv, tahliliy", "icon": "🔁",
+        "qisqa": "Ikki eksponatni davri, vazifasi va dalil qiymati bo‘yicha qiyoslash.",
+        "vazifa": "Ikki eksponatni yonma-yon qo‘yib solishtiring. O‘xshashlik va farqni sanab o‘tish yetarli emas: ular nimani isbotlashini ham yozing.",
+        "fields": [("eksponat", "Eksponatlar", "Ikkalasining nomi va davri"), ("oxshash", "O‘xshash tomonlari", "Ko‘rinadigan belgilarga tayaning"), ("farq", "Farqli tomonlari", "Davri, materiali, vazifasi, egasi"), ("sabab", "Farqning sababi nimada?", "Davr va jamiyat sharoiti bilan bog‘lang"), ("dalil", "Birgalikda nimani isbotlaydi?", "Bittasi yetarli bo‘lmagan xulosani yozing"), ("chegara", "Nimani isbotlay olmaydi?", "Qaysi uchinchi manba kerak?")],
+    },
     "argument": {
         "nom": "Tarixiy argumentatsiya", "mezon": "Tahliliy, refleksiv", "icon": "⚖️",
         "qisqa": "Tezis, dalil, qarshi fikr va xulosadan iborat argument qurish.",
@@ -274,7 +297,7 @@ def register_baholash(app):
         v = BARCHA.get(slug)
         if v is None:
             abort(404)
-        return render_template("baholash_vosita.html", slug=slug, v=v)
+        return render_template("baholash_vosita.html", slug=slug, v=v, eks=tanlangan(), namuna=NAMUNA.get(slug))
 
     @app.route("/natijalar")
     def natijalar():

@@ -49,3 +49,24 @@ a.bh-card:hover,a.bh-card:focus-visible{border-color:#4f6fdc;box-shadow:0 10px 2
 .bh-il summary span{color:#1e40af;margin-right:8px;white-space:nowrap}
 .bh-il summary:focus-visible{outline:3px solid #bcd0ff;border-radius:12px}
 .bh-il .bh-scroll,.bh-il .bh-box{border:0;border-top:1px solid #dbe4fb;border-radius:0 0 12px 12px}
+.ek-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ek{background:#fff;border:1px solid #dbe4fb;border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.ek[hidden]{display:none}
+.ek a{color:#0f172a;text-decoration:none}.ek a:hover h3{color:#3451b2;text-decoration:underline}
+.ek img{width:100%;height:210px;object-fit:contain;background:#eef1f7;border-radius:10px;display:block}
+.ek h3{font-size:18px;margin:12px 0 6px;line-height:1.35}.ek p{margin:0 0 12px;color:#475569;font-size:15px}
+.ek-tan{margin-top:auto;cursor:pointer;font-size:15px}
+.ek-filtr{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+form.ek-filtr{grid-template-columns:1fr auto}
+.ek-filtr select{width:100%;padding:12px;border:1px solid #b9c6ea;border-radius:10px;font:inherit;background:#fff}
+.ek-oyna{overflow:hidden;background:#e9edf5;border-radius:14px;text-align:center;user-select:none;line-height:0}
+.ek-oyna.katta{cursor:grab;touch-action:none}
+.ek-qatlam{position:relative;display:inline-block;--t:1}
+.ek-qatlam img{max-width:100%;max-height:640px;width:auto;height:auto;display:block}
+.ek-nuqta{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #fff;background:#3451b2;color:#fff;font:700 16px/1 inherit;cursor:pointer;transform:scale(var(--t));box-shadow:0 1px 6px rgba(0,0,0,.5);padding:0}
+.ek-sav li{padding:10px 12px;border-radius:8px;margin:4px 0}.ek-sav li.on{background:#dbe6ff}
+.ek-juft{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:20px}
+.ek-juft figure{margin:0;background:#fff;border:1px solid #dbe4fb;border-radius:14px;padding:14px}
+.ek-juft img{width:100%;height:340px;object-fit:contain;background:#eef1f7;border-radius:10px}
+.ek-juft figcaption{margin-top:10px;font-size:15px}
+@media(max-width:700px){.ek-filtr,form.ek-filtr{grid-template-columns:1fr}.ek-juft img{height:240px}}

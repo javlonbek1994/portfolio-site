@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ x.nom }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/eksponatlar">← Barcha eksponatlar</a></p>
+<h1>{{ x.nom }}</h1>
+<p class="lead">{{ x.sana }}. {{ x.joy }}</p>
+<div class="ek-oyna" id="oyna"><div class="ek-qatlam" id="qatlam"><img id="rasm" src="{{ x.rasm }}" data-katta="{{ x.katta }}" alt="{{ x.nom }}" draggable="false">
+{% for a, b, s in x.nuqta %}<button type="button" class="ek-nuqta" style="left:{{ a }}%;top:{{ b }}%" data-i="{{ loop.index0 }}" aria-label="{{ loop.index }}-savol">{{ loop.index }}</button>{% endfor %}</div></div>
+<div class="bh-act noprint" style="margin-top:12px"><button class="bh-btn alt" type="button" id="kat">+ Kattalashtirish</button><button class="bh-btn alt" type="button" id="kich">− Kichraytirish</button><button class="bh-btn alt" type="button" id="asl">Asl holati</button><span class="bh-note" style="margin:0">Kattalashtirgach, rasmni surib ko‘ring.</span></div>
+<h2>Kuzatish savollari</h2>
+<ol class="ek-sav">{% for a, b, s in x.nuqta %}<li id="s{{ loop.index0 }}">{{ s }}</li>{% endfor %}</ol>
+<h2>Eksponat pasporti</h2>
+<div class="bh-scroll"><table>
+<tr><td><b>Davri</b></td><td>{{ x.sana }}</td></tr><tr><td><b>Joyi</b></td><td>{{ x.joy }}</td></tr>
+<tr><td><b>Materiali</b></td><td>{{ x.material }}</td></tr><tr><td><b>O‘lchami</b></td><td>{{ x.olcham }}</td></tr>
+<tr><td><b>Saqlanish joyi</b></td><td>Cleveland Museum of Art (AQSH), inventar raqami {{ x.raqam }}. <a href="{{ x.havola }}" target="_blank" rel="noopener noreferrer">Muzey sahifasi</a></td></tr>
+<tr><td><b>Nima ma’lum</b></td><td>{{ x.malum }}</td></tr><tr><td><b>Nima ochiq savol</b></td><td>{{ x.ochiq }}</td></tr></table></div>
+<h2>Muammoli savol</h2>
+<div class="bh-box" style="margin-top:0"><b>{{ x.muammo }}</b></div>
+<h2>Shu eksponat bilan ishlash</h2>
+<div class="bh-act noprint" style="margin-top:0"><a class="bh-btn" href="/baholash/korish?e={{ x.slug }}">Ko‘raman – O‘ylayman – So‘rayman</a><a class="bh-btn alt" href="/baholash/besh-savol?e={{ x.slug }}">Manbaga besh savol</a><a class="bh-btn alt" href="/baholash/rekonstruksiya?e={{ x.slug }}">Tarixiy rekonstruksiya</a><a class="bh-btn alt" href="/baholash/storitelling?e={{ x.slug }}">Eksponat hikoyasi</a></div>
+<form class="ek-filtr noprint" action="/baholash/qiyoslash" style="margin-top:20px"><input type="hidden" name="e" value="{{ x.slug }}">
+<div><label class="f" for="e2" style="margin-top:0">Boshqa eksponat bilan solishtirish</label><select id="e2" name="e2">{% for y in eks if y.slug != x.slug %}<option value="{{ y.slug }}">{{ y.nom }} ({{ y.sana }})</option>{% endfor %}</select></div>
+<div style="align-self:end"><button class="bh-btn" type="submit">Solishtirish</button></div></form>
+<p class="bh-note">Rasm: Cleveland Museum of Art, Open Access (CC0). Raqamli tasvir og‘irlik, hid va orqa tomon kabi belgilarni ko‘rsatmaydi. Buni xulosangizda hisobga oling.</p>
+</div></section>
+<script>
+(function(){
+  var o=document.getElementById('oyna'), q=document.getElementById('qatlam'), r=document.getElementById('rasm'), k=1, x=0, y=0, d=null;
+  function chiz(){ var W=o.clientWidth*(k-1)/2, H=o.clientHeight*(k-1)/2; x=Math.max(-W,Math.min(W,x)); y=Math.max(-H,Math.min(H,y));
+    q.style.transform='translate('+x+'px,'+y+'px) scale('+k+')'; q.style.setProperty('--t',1/k); o.classList.toggle('katta',k>1);
+    if(k>1.4&&r.dataset.katta){ var i=new Image(), s=r.dataset.katta; r.dataset.katta=''; i.onload=function(){ r.src=s; }; i.src=s; } }
+  function z(n){ k=Math.max(1,Math.min(6,n)); chiz(); }
+  document.getElementById('kat').onclick=function(){ z(k*1.5); }; document.getElementById('kich').onclick=function(){ z(k/1.5); };
+  document.getElementById('asl').onclick=function(){ x=y=0; z(1); };
+  o.addEventListener('dblclick',function(){ z(k>1?1:2.5); });
+  o.addEventListener('pointerdown',function(e){ if(k>1&&!e.target.classList.contains('ek-nuqta')){ d=[e.clientX-x,e.clientY-y]; o.setPointerCapture(e.pointerId); } });
+  o.addEventListener('pointermove',function(e){ if(d){ x=e.clientX-d[0]; y=e.clientY-d[1]; chiz(); } });
+  ['pointerup','pointercancel'].forEach(function(n){ o.addEventListener(n,function(){ d=null; }); });
+  [].forEach.call(document.querySelectorAll('.ek-nuqta'),function(b){ b.onclick=function(){
+    [].forEach.call(document.querySelectorAll('.ek-sav li'),function(l){ l.classList.remove('on'); });
+    var s=document.getElementById('s'+b.dataset.i); s.classList.add('on'); s.scrollIntoView({behavior:'smooth',block:'center'}); }; });
+  r.onerror=function(){ if(r.src.indexOf('_web')>0) o.innerHTML='<p style="padding:24px">Rasm yuklanmadi. Uni <a href="{{ x.havola }}">muzey sahifasida</a> ko‘ring.</p>'; };
+})();
+</script>
+{% endblock %}

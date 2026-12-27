@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Raqamli eksponatlar{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/museum">← Virtual muzey</a></p>
+<h1>Raqamli eksponatlar</h1>
+<p class="lead">O‘zbekiston tarixiga oid {{ eks|length }} ta asl manba. Eksponatni kattalashtirib ko‘ring, savollarga javob izlang yoki ikkitasini belgilab solishtiring.</p>
+<div class="bh-box ek-filtr noprint" style="margin-top:0">
+<div><label class="f" for="q" style="margin-top:0">Qidirish</label><input type="text" id="q" placeholder="Masalan: Samarqand, ipak, Bobur" autocomplete="off"></div>
+<div><label class="f" for="fd" style="margin-top:0">Davr</label><select id="fd"><option value="">Barchasi</option>{% for d in davrlar %}<option>{{ d }}</option>{% endfor %}</select></div>
+<div><label class="f" for="ft" style="margin-top:0">Turi</label><select id="ft"><option value="">Barchasi</option>{% for t in turlar %}<option>{{ t }}</option>{% endfor %}</select></div>
+</div>
+<p id="soni" role="status" class="bh-note"></p>
+<div class="ek-grid">
+{% for x in eks %}<article class="ek" data-d="{{ x.davr_nomi }}" data-t="{{ x.tur }}" data-q="{{ (x.nom ~ ' ' ~ x.joy ~ ' ' ~ x.material ~ ' ' ~ x.sana ~ ' ' ~ x.tur)|lower }}">
+<a href="/eksponatlar/{{ x.slug }}"><img src="{{ x.rasm }}" alt="{{ x.nom }}" loading="lazy"><h3>{{ x.nom }}</h3></a>
+<p>{{ x.sana }}. {{ x.joy }}</p>
+<label class="ek-tan"><input type="checkbox" value="{{ x.slug }}"> Solishtirishga olish</label></article>
+{% endfor %}</div>
+<div class="bh-act noprint"><button class="bh-btn" type="button" id="qiyos" disabled>Tanlangan ikkitasini solishtirish</button><span id="qm" role="status">Ikkita eksponatni belgilang.</span></div>
+<p class="bh-note">Rasm va asosiy ma’lumotlar manbasi: Cleveland Museum of Art, Open Access (CC0). Izoh va savollar platforma uchun tuzilgan.</p>
+</div></section>
+<script>
+(function(){
+  var E=[].slice.call(document.querySelectorAll('.ek')), q=document.getElementById('q'), d=document.getElementById('fd'), t=document.getElementById('ft');
+  function norm(s){ return s.toLowerCase().replace(/[‘’ʻʼ`']/g,'').trim(); }
+  function filtr(){
+    var n=0, so=norm(q.value);
+    E.forEach(function(e){ var ok=(!so||norm(e.dataset.q).indexOf(so)>=0)&&(!d.value||e.dataset.d===d.value)&&(!t.value||e.dataset.t===t.value); e.hidden=!ok; if(ok) n++; });
+    document.getElementById('soni').textContent=n?n+' ta eksponat':'Mos eksponat topilmadi. Boshqa so‘z yoki davrni tanlang.';
+  }
+  [q,d,t].forEach(function(x){ x.addEventListener('input',filtr); }); filtr();
+  var C=[].slice.call(document.querySelectorAll('.ek input')), b=document.getElementById('qiyos'), m=document.getElementById('qm');
+  function tan(){ return C.filter(function(c){return c.checked;}); }
+  function yangila(){ var n=tan().length; C.forEach(function(c){ c.disabled=n>=2&&!c.checked; }); b.disabled=n!==2; m.textContent=n===2?'':n===1?'Yana bittasini belgilang.':'Ikkita eksponatni belgilang.'; }
+  C.forEach(function(c){ c.addEventListener('change',yangila); }); yangila();
+  b.onclick=function(){ var s=tan(); location.href='/baholash/qiyoslash?e='+s[0].value+'&e2='+s[1].value; };
+})();
+</script>
+{% endblock %}

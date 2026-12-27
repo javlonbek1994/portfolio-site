@@ -4,6 +4,7 @@ import re
 import secrets
 import pandas as pd
 
+from eksponatlar import register_eksponatlar
 from baholash import MEZONLAR
 from baza import DOIMIY, PG_URL, get_db, yopish
 from ishlar import baho, ish_sonlari, jadvallar, register_ishlar, talaba_ishlari
@@ -579,6 +580,7 @@ register_quiz(app, get_db)
 
 from baholash import register_baholash
 register_baholash(app)
+register_eksponatlar(app)
 
 register_ishlar(app, get_db, tozala)
 
