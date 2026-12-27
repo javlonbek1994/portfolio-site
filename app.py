@@ -31,6 +31,7 @@ def maxfiy_kalit():
 
 
 app.secret_key = maxfiy_kalit()
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 # Pasport (AB1234567) va JSHSHIR (14 raqam) hech qachon saqlanmaydi va ko'rsatilmaydi
 SHAXSIY = re.compile(r"\b[A-Z]{2}\s?-?\d{7}\b|\b\d{14}\b", re.I)
@@ -544,6 +545,26 @@ def admin_delete(student_id):
     conn.execute("UPDATE ishlar SET student_id = NULL WHERE student_id = ?", (student_id,))
     conn.execute("DELETE FROM baholar WHERE student_id = ?", (student_id,))
 
+    conn.commit()
+    conn.close()
+
+    return redirect("/admin")
+
+
+@app.route("/admin/delete-all", methods=["POST"])
+def admin_delete_all():
+    if session.get("role") != "admin":
+        return redirect("/login")
+
+    soz = re.sub(r"[^a-z]", "", request.form.get("tasdiq", "").lower())
+    if soz != "ochirish":
+        return "Tasdiqlash so‘zi noto‘g‘ri. Hech narsa o‘chirilmadi.", 400
+
+    conn = get_db()
+    # Topshirilgan ishlar qoladi, faqat talabadan uziladi
+    conn.execute("UPDATE ishlar SET student_id = NULL WHERE student_id IS NOT NULL")
+    conn.execute("DELETE FROM baholar")
+    conn.execute("DELETE FROM students")
     conn.commit()
     conn.close()
 

@@ -73,6 +73,14 @@
                 <input class="search-input" type="text" placeholder="Qidirish...">
             </div>
 
+            {% if students %}
+            <form method="POST" action="/admin/delete-all" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px">
+                <label for="tasdiq">Hammasini o‘chirish uchun <b>O‘CHIRISH</b> deb yozing:</label>
+                <input class="search-input" id="tasdiq" name="tasdiq" autocomplete="off" required style="max-width:170px">
+                <button class="admin-btn danger small" type="submit">{{ total_students }} talabani o‘chirish</button>
+            </form>
+            {% endif %}
+
             <div class="table-wrap">
                 <table class="admin-table">
                     <thead>
