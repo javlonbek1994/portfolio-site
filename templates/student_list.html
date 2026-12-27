@@ -11,6 +11,7 @@
         <p>{% if yopiq %}Talabalar ro‘yxati o‘qituvchi va adminga ochiq. Topshiriqlarni <a href="/baholash">Baholash</a> bo‘limida bajarib, <a href="/baholash/portfolio">elektron portfolio</a> orqali topshirasiz.{% else %}Muzey Lab platformasidagi talabalar ro‘yxati{% endif %}</p>
     </div>
 
+    {% if yopiq %}<p style="text-align:center"><a href="/namuna-portfolio" class="btn">Namunaviy portfolioni ko‘rish</a></p>{% endif %}
     <div class="students-grid">
 
         {% for s in students %}
@@ -25,6 +26,8 @@
     <p>
         <strong>Guruh:</strong> {{ s.grade }}
     </p>
+
+    <p><strong>Topshirgan ishlari:</strong> {{ soni.get(s.id, 0) }}</p>
 
     <a href="/student/{{ s.id }}" class="btn">
         Profilni ko‘rish

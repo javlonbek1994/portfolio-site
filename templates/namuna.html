@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Namunaviy portfolio{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<h1>Namunaviy portfolio</h1>
+<p class="lead">To‘liq bajarilgan portfolio qanday ko‘rinishi va qanday baholanishi.</p>
+<div class="bh-box" style="margin-top:0;border-color:#f2b36b;background:#fff8ef"><b>Bu metodik namuna.</b> U haqiqiy talaba ishi emas va tajriba-sinov natijalariga kirmaydi.</div>
+<h2>Bajarilgan ishlar</h2>
+{% for nom, mezon, eks, javob in ishlar %}<details class="bh-il"{% if loop.first %} open{% endif %}><summary><span>{{ loop.index }}.</span> {{ nom }}</summary><div class="bh-box" style="margin-top:0">
+<p class="bh-note" style="margin-top:0">Mezon: {{ mezon|lower }}.{% if eks %} <a href="/eksponatlar/{{ eks }}">Eksponatni ko‘rish</a>{% endif %}</p>
+{% for q, a in javob %}<b>{{ q }}</b><p class="bh-out">{{ a }}</p>{% endfor %}</div></details>{% endfor %}
+<h2>Rubrika bo‘yicha baho</h2>
+<div class="bh-scroll"><table><tr><th>Mezon</th><th class="n">Ball</th><th>Izoh</th></tr>
+{% for m, b, i in baho %}<tr><td><b>{{ m }}</b></td><td class="n">{{ b }}</td><td>{{ i }}</td></tr>{% endfor %}
+<tr class="sum"><td>Jami</td><td class="n">{{ jami }} / 15</td><td>Yuqori daraja (13–15 ball)</td></tr></table></div>
+<div class="bh-act"><a class="bh-btn" href="/baholash">O‘z portfoliomni boshlash</a><a class="bh-btn alt" href="/eksponatlar">Eksponat tanlash</a></div>
+</div></section>
+{% endblock %}

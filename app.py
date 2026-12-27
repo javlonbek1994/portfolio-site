@@ -5,6 +5,7 @@ import secrets
 import pandas as pd
 
 from eksponatlar import register_eksponatlar
+from namuna import register_namuna
 from baholash import MEZONLAR
 from baza import DOIMIY, PG_URL, get_db, yopish
 from ishlar import baho, ish_sonlari, jadvallar, register_ishlar, talaba_ishlari
@@ -231,6 +232,7 @@ def portfolio():
     students = conn.execute("SELECT * FROM students ORDER BY id DESC").fetchall()
     soni = ish_sonlari(conn)
     conn.close()
+    students = sorted(students, key=lambda s: -soni.get(s["id"], 0))  # ish topshirganlar oldinda
     return render_template("portfolio.html", students=students, soni=soni)
 
 
@@ -240,9 +242,11 @@ def student_list():
         return render_template("student_list.html", students=[], yopiq=True)
     conn = get_db()
     students = conn.execute("SELECT * FROM students ORDER BY id DESC").fetchall()
+    soni = ish_sonlari(conn)
     conn.close()
+    students = sorted(students, key=lambda s: -soni.get(s["id"], 0))
 
-    return render_template("student_list.html", students=students)
+    return render_template("student_list.html", students=students, soni=soni)
 
 
 @app.route("/student/<int:student_id>")
@@ -581,6 +585,7 @@ register_quiz(app, get_db)
 from baholash import register_baholash
 register_baholash(app)
 register_eksponatlar(app)
+register_namuna(app)
 
 register_ishlar(app, get_db, tozala)
 
