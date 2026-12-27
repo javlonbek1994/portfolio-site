@@ -174,6 +174,18 @@ def init_db():
     conn.close()
 
 
+YANGI_SAYT = "https://muzey-lab.onrender.com"
+
+
+@app.before_request
+def yangi_saytga():
+    """muzey-lab.uz hali eski serverga ulangan. U yerda doimiy baza yo'q,
+    shuning uchun tashrif yangi saytga o'tkaziladi. Domen yangi serverga
+    ulangach (DATABASE_URL bor joyda) bu qoida o'zi ishlamay qoladi."""
+    if not DOIMIY and request.host.split(":")[0].lower() in ("muzey-lab.uz", "www.muzey-lab.uz"):
+        return redirect(YANGI_SAYT + request.full_path.rstrip("?"), code=307)
+
+
 tayyor = False
 
 
