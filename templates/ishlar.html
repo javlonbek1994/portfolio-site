@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
 <section class="bh"><div class="bh-in">
 <h1>Talabalar ishlari</h1>
-{% if not yoqilgan %}<p class="lead">Ish qabul qilish hali yoqilmagan. Render’da disk ulang va DB_PATH, ADMIN_PASSWORD qiymatlarini kiriting.</p>{% endif %}
+{% if not yoqilgan %}<p class="lead">Ish qabul qilish hali yoqilmagan. Render’da DATABASE_URL va ADMIN_PASSWORD qiymatlarini kiriting.</p>{% endif %}
 <h2>Talabaga bog‘langan</h2>
 {% if bor %}<div class="bh-scroll"><table><tr><th>Talaba</th><th>Guruh</th><th class="n">Ishlar</th><th>Daraja</th></tr>
 {% for s, n, b in bor %}<tr><td><a href="/student/{{ s.id }}"><b>{{ s.name }}</b></a></td><td>{{ s.grade }}</td><td class="n">{{ n }}</td><td>{% if b %}{{ b.daraja }}, {{ b.jami }} / 15{% else %}baholanmagan{% endif %}</td></tr>{% endfor %}</table></div>{% else %}<p>Hali ish topshirilmagan.</p>{% endif %}

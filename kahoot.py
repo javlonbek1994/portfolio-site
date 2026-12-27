@@ -155,7 +155,7 @@ def register_kahoot(app, get_db):
                 else:
                     game_title = (request.form.get("title") or "").strip() or title or f.filename
                     played_on = request.form.get("played_on") or datetime.now().strftime("%Y-%m-%d")
-                    cur = conn.execute("""
+                    conn.execute("""
                         INSERT INTO kahoot_games
                         (title, group_name, played_on, filename, uploaded_by)
                         VALUES (?, ?, ?, ?, ?)
@@ -166,20 +166,19 @@ def register_kahoot(app, get_db):
                         f.filename[:300],
                         session.get("full_name") or session.get("username"),
                     ))
-                    game_id = cur.lastrowid
+                    game_id = conn.oxirgi_id()
 
                     # Ishtirokchini saytdagi talaba bilan ism bo'yicha bog'lash
                     students = {
                         _norm(s["name"]): s["id"]
                         for s in conn.execute("SELECT id, name FROM students").fetchall()
                     }
-                    for r in rows:
-                        conn.execute("""
-                            INSERT INTO kahoot_results
-                            (game_id, student_id, rank, player, score, correct, incorrect)
-                            VALUES (?, ?, ?, ?, ?, ?, ?)
-                        """, (game_id, students.get(_norm(r["player"])), r["rank"],
-                              r["player"], r["score"], r["correct"], r["incorrect"]))
+                    conn.executemany("""
+                        INSERT INTO kahoot_results
+                        (game_id, student_id, rank, player, score, correct, incorrect)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """, [(game_id, students.get(_norm(r["player"])), r["rank"],
+                           r["player"], r["score"], r["correct"], r["incorrect"]) for r in rows])
                     conn.commit()
                     conn.close()
                     return redirect(f"/kahoot/{game_id}")

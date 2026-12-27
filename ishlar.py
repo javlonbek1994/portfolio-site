@@ -5,19 +5,18 @@ Talaba /baholash/portfolio sahifasida ishlarini yuboradi. Ism va guruh ro'yxatda
 talabaga mos kelsa, ish uning profiliga bog'lanadi. Mos kelmasa, o'qituvchi
 /ishlar sahifasida talaba raqami bilan bog'laydi.
 
-Yuborish DB_PATH (doimiy disk) va ADMIN_PASSWORD Render'da kiritilgandagina
+Yuborish doimiy baza (DATABASE_URL yoki DB_PATH) va ADMIN_PASSWORD Render'da kiritilgandagina
 yoqiladi: aks holda ishlar server uxlaganda o'chib ketardi yoki begonalarga ochiq qolardi.
 """
 import json
-import os
 import re
 
 from flask import jsonify, redirect, render_template, request, session
 
 from baholash import BARCHA, MEZONLAR, TEST
+from baza import YUBORISH as YOQILGAN
 
 XODIM = ("admin", "teacher")
-YOQILGAN = bool(os.environ.get("DB_PATH") and os.environ.get("ADMIN_PASSWORD"))
 
 
 def jadvallar(conn):
@@ -147,7 +146,7 @@ def register_ishlar(app, get_db, tozala):
         m = re.fullmatch(r"\s*(?:T-?)?0*(\d+)\s*", request.form.get("raqam", ""), re.I)
         conn = get_db()
         jadvallar(conn)
-        if m and conn.execute("SELECT 1 FROM students WHERE id=?", (m[1],)).fetchone():
+        if m and conn.execute("SELECT 1 FROM students WHERE id=?", (int(m[1]),)).fetchone():
             conn.execute("UPDATE ishlar SET student_id=? WHERE id=? AND student_id IS NULL", (int(m[1]), ish_id))
             conn.commit()
         conn.close()
@@ -164,7 +163,8 @@ def register_ishlar(app, get_db, tozala):
         conn = get_db()
         jadvallar(conn)
         if conn.execute("SELECT 1 FROM students WHERE id=?", (sid,)).fetchone():
-            conn.execute("INSERT OR REPLACE INTO baholar (student_id, ballar_json, jami) VALUES (?,?,?)",
+            conn.execute("INSERT INTO baholar (student_id, ballar_json, jami) VALUES (?,?,?) ON CONFLICT (student_id) "
+                         "DO UPDATE SET ballar_json=excluded.ballar_json, jami=excluded.jami",
                          (sid, json.dumps(b, ensure_ascii=False), sum(b.values())))
             conn.commit()
         conn.close()

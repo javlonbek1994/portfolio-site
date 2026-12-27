@@ -10,10 +10,9 @@ Tarixiy tafakkurni baholash majmuasi va tajriba-sinov natijalari.
 Mazmun dissertatsiyaning 21-35-ilovalariga asoslangan. Talaba javoblari
 uning o'z brauzerida saqlanadi, portfolio sahifasida o'qituvchiga yuboriladi (ishlar.py).
 """
-import os
-
 from flask import abort, render_template
 
+from baza import YUBORISH
 from dissertatsiya import ILOVALAR
 
 MEZONLAR = [
@@ -261,7 +260,7 @@ def register_baholash(app):
                      for s, v in BARCHA.items()]
         return render_template("baholash_portfolio.html", vositalar=vositalar,
                                mezonlar=MEZONLAR, ballar=BALLAR, test_soni=len(TEST),
-                               yuborish=bool(os.environ.get("DB_PATH") and os.environ.get("ADMIN_PASSWORD")))
+                               yuborish=YUBORISH)
 
     @app.route("/baholash/<slug>")
     def baholash_vosita(slug):

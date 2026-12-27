@@ -1,39 +1,33 @@
 from flask import Flask, render_template, request, redirect, session
-import sqlite3
 import os
 import re
 import secrets
-import time
 import pandas as pd
 
 from baholash import MEZONLAR
+from baza import DOIMIY, PG_URL, get_db, yopish
 from ishlar import baho, ish_sonlari, jadvallar, register_ishlar, talaba_ishlari
 
 app = Flask(__name__)
 
-# Render'da: DB_PATH=/var/data/database.db (doimiy disk), ADMIN_PASSWORD=<yangi parol>
-DB_NAME = os.environ.get("DB_PATH") or "database.db"
+# Render'da: DATABASE_URL=<Neon manzili> (yoki DB_PATH), ADMIN_PASSWORD=<yangi parol>
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+app.teardown_appcontext(yopish)
 
 
 def maxfiy_kalit():
-    """Sessiya kaliti bazaning yonida, faylda saqlanadi, kodda turmaydi."""
-    if not os.environ.get("DB_PATH"):
+    """Sessiya kaliti kodda emas, bazaning o'zida saqlanadi."""
+    if not DOIMIY:
         return os.environ.get("SECRET_KEY") or "muzeylab_secret_key"
-    yol = DB_NAME + ".key"
+    conn = get_db()
     try:
-        fd = os.open(yol, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        with os.fdopen(fd, "w") as f:
-            f.write(secrets.token_hex(32))
-    except FileExistsError:
-        pass
-    for _ in range(50):
-        with open(yol) as f:
-            kalit = f.read()
-        if len(kalit) == 64:
-            return kalit
-        time.sleep(0.1)
-    raise RuntimeError("Sessiya kaliti o'qilmadi")
+        conn.execute("CREATE TABLE IF NOT EXISTS sozlama (nom TEXT PRIMARY KEY, qiymat TEXT NOT NULL)")
+        conn.execute("INSERT INTO sozlama (nom, qiymat) VALUES ('kalit', ?) ON CONFLICT (nom) DO NOTHING",
+                     (secrets.token_hex(32),))
+        conn.commit()
+        return conn.execute("SELECT qiymat FROM sozlama WHERE nom='kalit'").fetchone()[0]
+    finally:
+        conn.close()
 
 
 app.secret_key = maxfiy_kalit()
@@ -56,12 +50,6 @@ def shaxsiyni_ochir(conn):
         if SHAXSIY.search(str(r["full_name"] or "")):
             conn.execute("UPDATE users SET full_name=? WHERE id=?", (tozala(r["full_name"]), r["id"]))
     conn.commit()
-
-
-def get_db():
-    conn = sqlite3.connect(DB_NAME)
-    conn.row_factory = sqlite3.Row
-    return conn
 
 
 def init_db():
@@ -139,9 +127,11 @@ def init_db():
 
         conn.commit()
 
-    if ADMIN_PASSWORD:
+    # Doimiy bazada kodda ochiq turgan 12345 paroli hech qachon ishlamaydi
+    parol = ADMIN_PASSWORD or (secrets.token_urlsafe(24) if DOIMIY else None)
+    if parol:
         conn.execute("UPDATE users SET password=? WHERE role IN ('admin', 'teacher') AND password<>?",
-                     (ADMIN_PASSWORD, ADMIN_PASSWORD))
+                     (parol, parol))
         conn.commit()
 
     jadvallar(conn)
@@ -150,7 +140,7 @@ def init_db():
         "SELECT COUNT(*) FROM students"
     ).fetchone()[0]
 
-    if count == 0:
+    if count == 0 and not PG_URL:
         conn.execute("""
             INSERT INTO students
             (name, grade, direction, works, score, image, description)
@@ -184,12 +174,19 @@ def init_db():
     conn.close()
 
 
+tayyor = False
+
+
 @app.before_request
 def before_request():
+    global tayyor
+    if request.endpoint == "static" or (PG_URL and tayyor):
+        return
     init_db()
     conn = get_db()
     shaxsiyni_ochir(conn)
     conn.close()
+    tayyor = True
 
 
 @app.context_processor
@@ -441,16 +438,19 @@ def admin_import():
     conn = get_db()
     bor = {(r["name"], r["grade"]) for r in conn.execute("SELECT name, grade FROM students")}
 
+    yangi = []
     for _, row in df.iterrows():
         nom, gr = tozala(row[ism]), tozala(row[guruh])
         if not nom or (nom, gr) in bor:
             continue
         bor.add((nom, gr))
-        conn.execute("""
-            INSERT INTO students
-            (name, grade, direction, works, score, image, description)
-            VALUES (?, ?, ?, 0, 0, '', '')
-        """, (nom, gr, tozala(row[yonalish]) if yonalish is not None else ""))
+        yangi.append((nom, gr, tozala(row[yonalish]) if yonalish is not None else ""))
+
+    conn.executemany("""
+        INSERT INTO students
+        (name, grade, direction, works, score, image, description)
+        VALUES (?, ?, ?, 0, 0, '', '')
+    """, yangi)
 
     conn.commit()
     conn.close()
@@ -491,13 +491,13 @@ def admin_add():
         (name, grade, direction, works, score, image, description)
         VALUES (?, ?, ?, ?, ?, ?, ?)
     """, (
-        name,
-        grade,
-        direction,
+        tozala(name),
+        tozala(grade),
+        tozala(direction),
         int(works),
         int(score),
         image,
-        description
+        tozala(description)
     ))
 
     conn.commit()
