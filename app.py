@@ -216,8 +216,15 @@ def home():
     return render_template("index.html")
 
 
+def xodim_mi():
+    """Talabalar ro'yxatini admin va o'qituvchi ko'radi, ochiq saytda chiqmaydi."""
+    return session.get("role") in ("admin", "teacher")
+
+
 @app.route("/portfolio")
 def portfolio():
+    if not xodim_mi():
+        return render_template("portfolio.html", students=[], soni={}, yopiq=True)
     conn = get_db()
     students = conn.execute("SELECT * FROM students ORDER BY id DESC").fetchall()
     soni = ish_sonlari(conn)
@@ -227,6 +234,8 @@ def portfolio():
 
 @app.route("/student")
 def student_list():
+    if not xodim_mi():
+        return render_template("student_list.html", students=[], yopiq=True)
     conn = get_db()
     students = conn.execute("SELECT * FROM students ORDER BY id DESC").fetchall()
     conn.close()
@@ -236,6 +245,8 @@ def student_list():
 
 @app.route("/student/<int:student_id>")
 def student_detail(student_id):
+    if not xodim_mi():
+        return redirect("/student")
     conn = get_db()
     student = conn.execute(
         "SELECT * FROM students WHERE id = ?",

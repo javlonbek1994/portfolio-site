@@ -10,6 +10,7 @@
 
     <h2>Talabalar portfeli</h2>
 
+    {% if yopiq %}<p>Talabalar ro‘yxati o‘qituvchi va adminga ochiq. O‘z ishlaringizni <a href="/baholash/portfolio">elektron portfolio</a> sahifasida ko‘rasiz va topshirasiz.</p>{% else %}
     <div class="admin-stats">
 
         <div class="stat">
@@ -58,6 +59,7 @@
         {% endfor %}
 
     </div>
+    {% endif %}
 
 </section>
 
