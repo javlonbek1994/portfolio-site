@@ -23,6 +23,13 @@ MEZONLAR = [
     ("Refleksiv", "O‘z fikrini dalillar bilan asoslash; o‘z tarixiy bilish faoliyatini tanqidiy baholash."),
 ]
 
+MOSLIK = [
+    ("Kognitiv", "Kognitiv"),
+    ("Manbaviy-tahliliy", "Tahliliy"),
+    ("Empatik-qadriyatli", "Empatik"),
+    ("Refleksiv-metodik", "Faoliyatli va refleksiv"),
+]
+
 BALLAR = [
     (3, "Ko‘rsatkich to‘liq va mustaqil namoyon bo‘ladi"),
     (2, "Ko‘rsatkich qisman yoki o‘qituvchi yordamida namoyon bo‘ladi"),
@@ -246,7 +253,7 @@ ILOVA_BOLIM = [
 def register_baholash(app):
     @app.route("/baholash")
     def baholash():
-        return render_template("baholash.html", vositalar=VOSITALAR, topshiriqlar=TOPSHIRIQLAR, mezonlar=MEZONLAR,
+        return render_template("baholash.html", vositalar=VOSITALAR, topshiriqlar=TOPSHIRIQLAR, mezonlar=MEZONLAR, moslik=MOSLIK,
                                ballar=BALLAR, darajalar=DARAJALAR, test_soni=len(TEST))
 
     @app.route("/baholash/test")

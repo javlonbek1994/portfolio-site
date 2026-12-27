@@ -21,6 +21,17 @@
 <a class="bh-card" href="/baholash/{{ s }}"><span class="ic">{{ v.icon }}</span><h3>{{ v.nom }}</h3><p>{{ v.qisqa }}</p><span class="bh-tag">Mezon: {{ v.mezon|lower }}</span></a>
 {% endfor %}</div>
 
+<h2>Tarixiy tafakkur nima?</h2>
+<div class="bh-box" style="margin-top:0"><p style="margin-top:0"><b>Tarixiy tafakkur</b> – bo‘lajak tarix o‘qituvchisining tarixiy bilimlar, yozma va moddiy manbalar hamda ijtimoiy-tarixiy tajribani tanqidiy, qiyosiy va tizimli tahlil qilishi, tarixiy voqea-hodisalarning sabab-oqibat munosabatlarini aniqlashi, ularni muayyan davrning ijtimoiy-siyosiy, iqtisodiy va madaniy sharoitlari bilan bog‘liq holda talqin etishi, dalillar asosida xulosalar chiqarishi va mazkur faoliyat natijalarini pedagogik amaliyotda qo‘llay olishida namoyon bo‘ladigan integrativ intellektual-kasbiy sifatdir.</p>
+<p>Tarixiy fikrlash aniq bir tarixiy masalani yechish paytidagi aqliy jarayonni, tarixiy tafakkur esa shunday jarayonlar asosida rivojlanadigan barqaror sifatni bildiradi. Mazmuniga ko‘ra u tarix faniga xos tafakkur turi: unda mantiqiy, tanqidiy va refleksiv fikrlash birlashadi, eksponat bilan ishlashda ko‘rgazmali-obrazli fikrlash ham qatnashadi.</p>
+<p style="margin-bottom:0">Tarixiy bilim “nima, qachon, qayerda bo‘ldi?” degan savolga javob beradi. Tarixiy tafakkur “nega bo‘ldi, buni qayerdan bilamiz, boshqacha talqin bormi?” deb so‘raydi.</p></div>
+
+<h2>To‘rt komponent va besh mezon</h2>
+<p>Komponent tarixiy tafakkur nimadan tuzilganini, mezon uni qanday o‘lchashni ko‘rsatadi. Refleksiv-metodik komponent o‘lchash qulay bo‘lishi uchun ikki mezonga ajratilgan.</p>
+<div class="bh-scroll"><table><tr><th>Komponent</th><th>Mezon</th></tr>
+{% for k, m in moslik %}<tr><td><b>{{ k }}</b></td><td>{{ m }}</td></tr>{% endfor %}</table></div>
+<p class="bh-note">Mezonlarni tanlashda P.Seixas va T.Morton hamda S.Wineburgning tarixiy tafakkur konsepsiyalari inobatga olingan (dissertatsiya, 3.1-paragraf).</p>
+
 <h2>Baholash mezonlari</h2>
 <div class="bh-scroll"><table><tr><th>Mezon</th><th>Nima baholanadi</th></tr>
 {% for n, t in mezonlar %}<tr><td><b>{{ n }}</b></td><td>{{ t }}</td></tr>{% endfor %}</table></div>
@@ -28,6 +39,8 @@
 <h2>Har bir mezon uchun ball</h2>
 <div class="bh-scroll"><table><tr><th>Ball</th><th>Tavsif</th></tr>
 {% for b, t in ballar %}<tr><td><b>{{ b }}</b></td><td>{{ t }}</td></tr>{% endfor %}</table></div>
+
+<p class="bh-note">Topshiriqni bajarish tezligi baholanmaydi. Manba tahlilining chuqurligi va xulosaning dalillangani muhim.</p>
 
 <h2>Umumiy daraja</h2>
 <div class="bh-scroll"><table><tr><th>Daraja</th><th>Beshta mezon yig‘indisi</th><th>Tavsif</th></tr>

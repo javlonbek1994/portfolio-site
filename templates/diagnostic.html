@@ -11,13 +11,13 @@
         <h1>Muzey pedagogikasi va tarixiy tafakkur bo‘yicha testlar</h1>
 
         <p>
-            Test 30 ta sodda savoldan iborat. Savollar muzey, tarixiy manbalar,
-            eksponatlarni kuzatish va muzey mashg‘ulotlariga oid boshlang‘ich
-            bilimlarni tekshiradi.
+            Test ikki qismdan iborat: muzey va tarixiy manba bilimi hamda manba
+            asosida fikrlash. Har bir qism natijasi alohida ko‘rsatiladi.
+            Boshidagi muzey qoidasi haqidagi savol tayyorlov uchun berilgan.
         </p>
 
         <div class="test-info">
-            <strong>Jami savollar:</strong> 30 ta <br>
+            <strong>Baholanadigan savollar:</strong> 30 ta (18 + 12) <br>
             <strong>Har bir to‘g‘ri javob:</strong> 1 ball <br>
             <strong>Maksimal natija:</strong> 30 ball
         </div>
@@ -36,95 +36,8 @@
 <script>
 const questions = [
     {
-        "section": "Muzey va eksponatlar",
-        "q": "Muzey qanday maskan?",
-        "options": [
-            "Tarixiy voqealar sahnada ijro orqali namoyish etiladigan maskan",
-            "Tarixiy va madaniy buyumlar saqlanib, namoyish etiladigan maskan",
-            "San’at asarlari asosan sotish maqsadida namoyish etiladigan maskan",
-            "Kitoblar o‘qish va vaqtincha foydalanish uchun beriladigan maskan"
-        ],
-        "answer": "B"
-    },
-    {
-        "section": "Muzey va eksponatlar",
-        "q": "Muzey pedagogikasi nimaga xizmat qiladi?",
-        "options": [
-            "Muzey fondidagi ashyolarni ro‘yxatga olishga",
-            "Muzey buyumlarini saqlash sharoitlarini belgilashga",
-            "Muzey materiallari orqali ta’lim va tarbiya berishga",
-            "Muzey ashyolarining shikastlangan qismlarini ta’mirlashga"
-        ],
-        "answer": "C"
-    },
-    {
-        "section": "Muzey va eksponatlar",
-        "q": "Eksponat nima?",
-        "options": [
-            "Muzeyga tashrif uchun belgilangan yo‘nalish",
-            "Muzeyda namoyish etiladigan buyum yoki material",
-            "Buyumni ro‘yxatga olish uchun berilgan raqam",
-            "Ko‘rgazmani tanishtirib boradigan mutaxassis"
-        ],
-        "answer": "B"
-    },
-    {
-        "section": "Muzey va eksponatlar",
-        "q": "Muzey ekskursiyasining o‘quv maqsadi qaysi?",
-        "options": [
-            "Muzey fondiga yangi buyumlarni qabul qilish",
-            "Muzeyning yillik ish hisobotini tuzish",
-            "Ashyolar saqlanadigan xonaning haroratini boshqarish",
-            "Eksponatlarni kuzatib, ular haqida bilim olish"
-        ],
-        "answer": "D"
-    },
-    {
-        "section": "Muzey va eksponatlar",
-        "q": "Virtual muzey nima?",
-        "options": [
-            "Muzey materiallari bilan raqamli muhitda tanishish imkoniyati",
-            "Muzey xodimlarining ish vaqtini qayd etuvchi jurnal",
-            "Muzey buyumlarini tashish uchun tuzilgan jadval",
-            "Muzey haqida faqat aloqa ma’lumotlari berilgan sahifa"
-        ],
-        "answer": "A"
-    },
-    {
-        "section": "Muzey va eksponatlar",
-        "q": "Tarixiy buyumni o‘rganishda avvalo nima qilish foydali?",
-        "options": [
-            "Buyumni kuzatmay turib, tayyor xulosani ko‘chirish",
-            "Bitta belgisiga qarab uning vazifasini qat’iy aytish",
-            "Boshqa buyumga o‘xshashligi asosida sanasini aniq belgilash",
-            "Uni diqqat bilan kuzatish"
-        ],
-        "answer": "D"
-    },
-    {
-        "section": "Muzey va eksponatlar",
-        "q": "Eksponat yonidagi izoh yorlig‘ida odatda qanday ma’lumot beriladi?",
-        "options": [
-            "Muzey xodimlarining ish jadvali haqida",
-            "Tashrifchilarning shaxsiy taassurotlari haqida",
-            "Muzeyning yillik ish rejasi haqida",
-            "Buyumning nomi, davri va kelib chiqishi haqida"
-        ],
-        "answer": "D"
-    },
-    {
-        "section": "Muzey va eksponatlar",
-        "q": "Muzey buyumining nusxasi nima?",
-        "options": [
-            "Asl buyumga berilgan ro‘yxat raqami",
-            "Asl buyumning qayta yasalgan ko‘rinishi",
-            "Asl buyumning saqlanish holati haqidagi ma’lumot",
-            "Asl buyumning muzeyga kelib tushgan sanasi"
-        ],
-        "answer": "B"
-    },
-    {
-        "section": "Muzey va eksponatlar",
+        "section": "Tayyorlov savoli: muzey madaniyati (ballga qo‘shilmaydi)",
+        "part": 0,
         "q": "Muzeyda eksponatga tegishdan oldin nima qilish kerak?",
         "options": [
             "Buyumning tashqi ko‘rinishiga qarab qaror qilish",
@@ -135,7 +48,92 @@ const questions = [
         "answer": "B"
     },
     {
-        "section": "Muzey va eksponatlar",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
+        "q": "Muzey qanday maskan?",
+        "options": [
+            "Tarixiy voqealar sahnada ijro orqali namoyish etiladigan maskan",
+            "Tarixiy va madaniy buyumlar saqlanib, namoyish etiladigan maskan",
+            "San’at asarlari asosan sotish maqsadida namoyish etiladigan maskan",
+            "Kitoblar o‘qish va vaqtincha foydalanish uchun beriladigan maskan"
+        ],
+        "answer": "B"
+    },
+    {
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
+        "q": "Muzey pedagogikasi nimaga xizmat qiladi?",
+        "options": [
+            "Muzey fondidagi ashyolarni ro‘yxatga olishga",
+            "Muzey buyumlarini saqlash sharoitlarini belgilashga",
+            "Muzey materiallari orqali ta’lim va tarbiya berishga",
+            "Muzey ashyolarining shikastlangan qismlarini ta’mirlashga"
+        ],
+        "answer": "C"
+    },
+    {
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
+        "q": "Eksponat nima?",
+        "options": [
+            "Muzeyga tashrif uchun belgilangan yo‘nalish",
+            "Muzeyda namoyish etiladigan buyum yoki material",
+            "Buyumni ro‘yxatga olish uchun berilgan raqam",
+            "Ko‘rgazmani tanishtirib boradigan mutaxassis"
+        ],
+        "answer": "B"
+    },
+    {
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
+        "q": "Muzey ekskursiyasining o‘quv maqsadi qaysi?",
+        "options": [
+            "Muzey fondiga yangi buyumlarni qabul qilish",
+            "Muzeyning yillik ish hisobotini tuzish",
+            "Ashyolar saqlanadigan xonaning haroratini boshqarish",
+            "Eksponatlarni kuzatib, ular haqida bilim olish"
+        ],
+        "answer": "D"
+    },
+    {
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
+        "q": "Virtual muzey nima?",
+        "options": [
+            "Muzey materiallari bilan raqamli muhitda tanishish imkoniyati",
+            "Muzey xodimlarining ish vaqtini qayd etuvchi jurnal",
+            "Muzey buyumlarini tashish uchun tuzilgan jadval",
+            "Muzey haqida aloqa ma’lumotlari berilgan sahifa"
+        ],
+        "answer": "A"
+    },
+    {
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
+        "q": "Eksponat yonidagi izoh yorlig‘ida odatda qanday ma’lumot beriladi?",
+        "options": [
+            "Muzey xodimlarining ish jadvali haqida",
+            "Tashrifchilarning shaxsiy taassurotlari haqida",
+            "Muzeyning yillik ish rejasi haqida",
+            "Buyumning nomi, davri va kelib chiqishi haqida"
+        ],
+        "answer": "D"
+    },
+    {
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
+        "q": "Muzey buyumining nusxasi nima?",
+        "options": [
+            "Asl buyumga berilgan ro‘yxat raqami",
+            "Asl buyumning qayta yasalgan ko‘rinishi",
+            "Asl buyumning saqlanish holati haqidagi ma’lumot",
+            "Asl buyumning muzeyga kelib tushgan sanasi"
+        ],
+        "answer": "B"
+    },
+    {
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Muzey materiallari tarix darsiga qanday yordam beradi?",
         "options": [
             "Barcha tarixiy manbalarni bir xil darajada ishonchli qiladi",
@@ -146,7 +144,8 @@ const questions = [
         "answer": "C"
     },
     {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Tarixiy manba nima?",
         "options": [
             "Muzeyga tashrif davomida yurish uchun belgilangan yo‘nalish",
@@ -157,7 +156,8 @@ const questions = [
         "answer": "D"
     },
     {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Qaysi buyum moddiy tarixiy manbaga misol bo‘ladi?",
         "options": [
             "Qadimiy sopol idish",
@@ -168,7 +168,8 @@ const questions = [
         "answer": "A"
     },
     {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Qaysi biri yozma tarixiy hujjat hisoblanadi?",
         "options": [
             "Yozuvsiz sopol idish",
@@ -179,7 +180,8 @@ const questions = [
         "answer": "B"
     },
     {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Xronologiya nimani o‘rganishga yordam beradi?",
         "options": [
             "Tarixiy voqealarning hududlar bo‘yicha tarqalishini",
@@ -190,51 +192,8 @@ const questions = [
         "answer": "B"
     },
     {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
-        "q": "Ikki eksponatni taqqoslash deganda nima tushuniladi?",
-        "options": [
-            "Buyumlar yorliqlarini izohsiz ko‘chirish",
-            "Buyumlarning nomlarini yoddan sanab berish",
-            "Faqat bitta buyumning belgilarini tavsiflash",
-            "Ularning o‘xshash va farqli tomonlarini aniqlash"
-        ],
-        "answer": "D"
-    },
-    {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
-        "q": "Eksponat qaysi davrga tegishli ekanini bilish nima uchun kerak?",
-        "options": [
-            "Uning vazifasini boshqa ma’lumotsiz aniq aytish uchun",
-            "Buyum yaratilgan sanani muzeyga keltirilgan sana bilan tenglashtirish uchun",
-            "Uni o‘sha davr hayoti bilan bog‘lab tushunish uchun",
-            "Uning egasini qo‘shimcha manbalarsiz aniqlash uchun"
-        ],
-        "answer": "C"
-    },
-    {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
-        "q": "Tarixiy xulosa nimaga asoslanishi kerak?",
-        "options": [
-            "Dalillar va manbalarga",
-            "Tekshirilmagan eshitma gaplarga",
-            "Eksponatning tashqi jozibasiga",
-            "Shaxsiy taassurotlarga"
-        ],
-        "answer": "A"
-    },
-    {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
-        "q": "Bir manbadagi ma’lumotni qanday tekshirish mumkin?",
-        "options": [
-            "Manba qadimiy bo‘lsa, tekshirmasdan qabul qilish orqali",
-            "Matn uzun bo‘lsa, uni ishonchli deb olish orqali",
-            "Uni boshqa manbalar bilan solishtirish orqali",
-            "Shaxsiy fikrga mos kelgan ma’lumotni tanlash orqali"
-        ],
-        "answer": "C"
-    },
-    {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Muzeydagi qadimiy mehnat quroli nimani o‘rganishga yordam beradi?",
         "options": [
             "Qadimiy davlatlarning diplomatik yozishmalarini",
@@ -245,18 +204,8 @@ const questions = [
         "answer": "B"
     },
     {
-        "section": "Tarixiy manbalar va tarixiy tafakkur",
-        "q": "Qaysi faoliyat tarixiy tafakkurga mos keladi?",
-        "options": [
-            "Voqeaning sababi va oqibatini tushuntirish",
-            "Sanalarni mazmunini tushunmasdan yodlash",
-            "Tarixiy shaxslarning nomlarini izohsiz sanash",
-            "Tayyor xulosani dalilsiz takrorlash"
-        ],
-        "answer": "A"
-    },
-    {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Muzeyga borishdan oldin nimani belgilab olish foydali?",
         "options": [
             "Tekshirilmagan ma’lumot asosidagi yakuniy bahoni",
@@ -267,29 +216,8 @@ const questions = [
         "answer": "C"
     },
     {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
-        "q": "Eksponatni kuzatishda nimani yozib borish kerak?",
-        "options": [
-            "Tekshirilmagan taxminlarni aniq haqiqat sifatida",
-            "Boshqalarning javoblarini o‘z kuzatuvi sifatida",
-            "Ko‘rinadigan belgilar va muhim ma’lumotlarni",
-            "Buyumni ko‘rmasdan chiqarilgan qat’iy xulosalarni"
-        ],
-        "answer": "C"
-    },
-    {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
-        "q": "Talaba buyum haqida «Bu nima uchun ishlatilgan?» deb so‘radi. U nimani aniqlamoqchi?",
-        "options": [
-            "Buyumning topilgan joyini",
-            "Buyumning tayyorlangan materialini",
-            "Buyumning yasalgan davrini",
-            "Buyumning vazifasini"
-        ],
-        "answer": "D"
-    },
-    {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Muzeyda guruh bo‘lib ishlashda qaysi faoliyat foydali?",
         "options": [
             "Fikrlarni tinglash va dalillarni birga muhokama qilish",
@@ -300,7 +228,8 @@ const questions = [
         "answer": "A"
     },
     {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Virtual muzeyda eksponat rasmini kattalashtirish nima uchun kerak?",
         "options": [
             "Buyumning mayda belgilarini yaxshiroq kuzatish uchun",
@@ -311,18 +240,8 @@ const questions = [
         "answer": "A"
     },
     {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
-        "q": "O‘qituvchining qaysi savoli talabani dalil keltirishga undaydi?",
-        "options": [
-            "Bu buyumni qaysi vitrinada ko‘rding?",
-            "Bu buyumning qaysi rangi senga yoqdi?",
-            "Bu buyumning nomini yoddan ayta olasanmi?",
-            "Fikringni qaysi dalil tasdiqlaydi?"
-        ],
-        "answer": "D"
-    },
-    {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Muzeyga tashrifdan keyin o‘rganilganlarni mustahkamlash uchun nima qilish foydali?",
         "options": [
             "Kuzatilgan buyumlar asosida qisqa xulosa yozish",
@@ -333,18 +252,8 @@ const questions = [
         "answer": "A"
     },
     {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
-        "q": "Mashg‘ulotdan keyingi refleksiya nimani anglatadi?",
-        "options": [
-            "Muzey zallaridagi eksponatlarni sanashni",
-            "Nimani o‘rganganini va fikri qanday o‘zgarganini anglashni",
-            "Eksponatlarni tashqi rangiga ko‘ra guruhlashni",
-            "Buyumlar haqidagi izohlarni o‘zgarishsiz ko‘chirishni"
-        ],
-        "answer": "B"
-    },
-    {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
+        "section": "1-qism. Muzey va tarixiy manba bilimi",
+        "part": 1,
         "q": "Pedagogik portfel nima uchun kerak?",
         "options": [
             "O‘quv ishlari va rivojlanish natijalarini to‘plash uchun",
@@ -355,10 +264,143 @@ const questions = [
         "answer": "A"
     },
     {
-        "section": "Muzeyda o‘rganish va darsda qo‘llash",
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Tarixiy buyumni o‘rganishda avvalo nima qilish foydali?",
+        "options": [
+            "Buyumni kuzatmay turib, tayyor xulosani ko‘chirish",
+            "Bitta belgisiga qarab uning vazifasini qat’iy aytish",
+            "Boshqa buyumga o‘xshashligi asosida sanasini aniq belgilash",
+            "Uni diqqat bilan kuzatish"
+        ],
+        "answer": "D"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Ikki eksponatni taqqoslash deganda nima tushuniladi?",
+        "options": [
+            "Buyumlar yorliqlarini izohsiz ko‘chirish",
+            "Buyumlarning nomlarini yoddan sanab berish",
+            "Bitta buyumning belgilarini alohida tavsiflash",
+            "Ularning o‘xshash va farqli tomonlarini aniqlash"
+        ],
+        "answer": "D"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Eksponat qaysi davrga tegishli ekanini bilish nima uchun kerak?",
+        "options": [
+            "Uning vazifasini boshqa ma’lumotsiz aniq aytish uchun",
+            "Buyum yaratilgan sanani muzeyga keltirilgan sana bilan tenglashtirish uchun",
+            "Uni o‘sha davr hayoti bilan bog‘lab tushunish uchun",
+            "Uning egasini qo‘shimcha manbalarsiz aniqlash uchun"
+        ],
+        "answer": "C"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Tarixiy xulosa nimaga asoslanishi kerak?",
+        "options": [
+            "Dalillar va manbalarga",
+            "Tekshirilmagan eshitma gaplarga",
+            "Eksponatning tashqi jozibasiga",
+            "Shaxsiy taassurotlarga"
+        ],
+        "answer": "A"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Bir manbadagi ma’lumotni qanday tekshirish mumkin?",
+        "options": [
+            "Manba qadimiy bo‘lsa, tekshirmasdan qabul qilish orqali",
+            "Matn uzun bo‘lsa, uni ishonchli deb olish orqali",
+            "Uni boshqa manbalar bilan solishtirish orqali",
+            "Shaxsiy fikrga mos kelgan ma’lumotni tanlash orqali"
+        ],
+        "answer": "C"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Qaysi faoliyat tarixiy tafakkurga mos keladi?",
+        "options": [
+            "Voqeaning sababi va oqibatini tushuntirish",
+            "Sanalarni mazmunini tushunmasdan yodlash",
+            "Tarixiy shaxslarning nomlarini izohsiz sanash",
+            "Tayyor xulosani dalilsiz takrorlash"
+        ],
+        "answer": "A"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Bitta kumush tanganing o‘zi qaysi xulosaga yetarli dalil bo‘la olmaydi?",
+        "options": [
+            "Tangada qanday yozuv va belgilar borligiga",
+            "Tanganing hozirgi saqlanish holati qandayligiga",
+            "O‘sha davrda aholi boy yashaganiga",
+            "Tanganing shakli va o‘lchami qandayligiga"
+        ],
+        "answer": "C"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Eksponatni kuzatishda nimani yozib borish kerak?",
+        "options": [
+            "Tekshirilmagan taxminlarni aniq haqiqat sifatida",
+            "Boshqalarning javoblarini o‘z kuzatuvi sifatida",
+            "Ko‘rinadigan belgilar va muhim ma’lumotlarni",
+            "Buyumni ko‘rmasdan chiqarilgan qat’iy xulosalarni"
+        ],
+        "answer": "C"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Talaba buyum haqida «Bu nima uchun ishlatilgan?» deb so‘radi. U nimani aniqlamoqchi?",
+        "options": [
+            "Buyumning topilgan joyini",
+            "Buyumning tayyorlangan materialini",
+            "Buyumning yasalgan davrini",
+            "Buyumning vazifasini"
+        ],
+        "answer": "D"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "O‘qituvchining qaysi savoli talabani dalil keltirishga undaydi?",
+        "options": [
+            "Bu buyumni qaysi vitrinada ko‘rding?",
+            "Bu buyumning qaysi rangi senga yoqdi?",
+            "Bu buyumning nomini yoddan ayta olasanmi?",
+            "Fikringni qaysi dalil tasdiqlaydi?"
+        ],
+        "answer": "D"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
+        "q": "Mashg‘ulotdan keyingi refleksiya nimani anglatadi?",
+        "options": [
+            "Muzey zallaridagi eksponatlarni sanashni",
+            "Nimani o‘rganganini va fikri qanday o‘zgarganini anglashni",
+            "Eksponatlarni tashqi rangiga ko‘ra guruhlashni",
+            "Buyumlar haqidagi izohlarni o‘zgarishsiz ko‘chirishni"
+        ],
+        "answer": "B"
+    },
+    {
+        "section": "2-qism. Manba asosida fikrlash",
+        "part": 2,
         "q": "Talaba tarixiy tahlilda xato qilganini sezsa, nima qilishi kerak?",
         "options": [
-            "Faqat o‘z fikriga mos manbalarni qoldirishi kerak",
+            "O‘z fikriga mos manbalarni qoldirishi kerak",
             "Tayyor xulosani tekshirmasdan saqlashi kerak",
             "Manbalarni qayta tekshirib, xulosasini tuzatishi kerak",
             "Zid manbalarni o‘qimasdan chetlatishi kerak"
@@ -378,7 +420,7 @@ questions.forEach((item, index) => {
 
     let html = `
         <div class="question-card">
-            <h3>${index + 1}. ${item.q}</h3>
+            <h3>${item.part ? index + ". " : ""}${item.q}</h3>
     `;
 
     item.options.forEach((option, i) => {
@@ -397,36 +439,33 @@ questions.forEach((item, index) => {
 });
 
 function checkTest(){
-    let correct = 0;
+    const togri = {1: 0, 2: 0};
+    const jami = {1: 0, 2: 0};
 
     questions.forEach((item, index) => {
+        if(item.part === 0) return;
+        jami[item.part]++;
         const selected = document.querySelector(`input[name="q${index}"]:checked`);
-
-        if(selected && selected.value === item.answer){
-            correct++;
-        }
+        if(selected && selected.value === item.answer) togri[item.part]++;
     });
 
-    const total = questions.length;
+    const correct = togri[1] + togri[2];
+    const total = jami[1] + jami[2];
     const percent = Math.round((correct / total) * 100);
 
-    let level = "";
-
-    if(percent >= 86){
-        level = "Yuqori daraja";
-    }else if(percent >= 71){
-        level = "Yaxshi daraja";
-    }else if(percent >= 56){
-        level = "O‘rta daraja";
-    }else{
-        level = "Past daraja";
-    }
+    // Chegaralar dissertatsiyadagi 15 ballik tizimga mutanosib: 13/15 va 9/15
+    let level = "Past";
+    if(correct * 15 >= total * 13) level = "Yuqori";
+    else if(correct * 15 >= total * 9) level = "O‘rta";
 
     document.getElementById("resultBox").innerHTML = `
         <h2>Natija</h2>
-        <p>To‘g‘ri javoblar: <strong>${correct}/${total}</strong></p>
-        <p>Foiz: <strong>${percent}%</strong></p>
-        <p>Daraja: <strong>${level}</strong></p>
+        <p>1-qism, muzey va manba bilimi: <strong>${togri[1]}/${jami[1]}</strong></p>
+        <p>2-qism, manba asosida fikrlash: <strong>${togri[2]}/${jami[2]}</strong></p>
+        <p>Jami: <strong>${correct}/${total}</strong> (${percent}%)</p>
+        <p>Test bo‘yicha daraja: <strong>${level}</strong></p>
+        <p>Bu dastlabki natija. Tarixiy tafakkur darajasi test bilan emas, beshta mezon bo‘yicha topshiriqlar asosida aniqlanadi.</p>
+        <p><a href="/baholash">Baholash topshiriqlariga o‘tish →</a></p>
     `;
 
     document.getElementById("resultBox").scrollIntoView({ behavior: "smooth" });
