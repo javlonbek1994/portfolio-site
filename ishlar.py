@@ -8,15 +8,18 @@ talabaga mos kelsa, ish uning profiliga bog'lanadi. Mos kelmasa, o'qituvchi
 Yuborish doimiy baza (DATABASE_URL yoki DB_PATH) va ADMIN_PASSWORD Render'da kiritilgandagina
 yoqiladi: aks holda ishlar server uxlaganda o'chib ketardi yoki begonalarga ochiq qolardi.
 """
+import base64
 import json
 import re
 
-from flask import jsonify, redirect, render_template, request, session
+from flask import Response, jsonify, redirect, render_template, request, session
 
 from baholash import BARCHA, MEZONLAR, TEST
 from baza import YUBORISH as YOQILGAN
 
 XODIM = ("admin", "teacher")
+FAYL_TURI = {"ish": "Talaba ishi", "sertifikat": "Sertifikat yoki yutuq"}
+FAYL_MAX = 4 * 1024 * 1024
 
 
 def jadvallar(conn):
@@ -28,6 +31,26 @@ def jadvallar(conn):
     conn.execute("""CREATE TABLE IF NOT EXISTS baholar (
         student_id INTEGER PRIMARY KEY, ballar_json TEXT NOT NULL, jami INTEGER NOT NULL,
         updated_at TIMESTAMP DEFAULT (datetime('now', '+5 hours')))""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS fayllar (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        student_id INTEGER NOT NULL, tur TEXT NOT NULL, nom TEXT NOT NULL, izoh TEXT,
+        mime TEXT NOT NULL, data_b64 TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT (datetime('now', '+5 hours')))""")
+
+
+def _mime(b):
+    """Fayl turi nomiga emas, boshidagi belgilariga qarab aniqlanadi."""
+    if b[:5] == b"%PDF-":
+        return "application/pdf"
+    if b[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    return None
+
+
+def fayllar(conn, sid):
+    return conn.execute("SELECT id, tur, nom, izoh, created_at FROM fayllar WHERE student_id=? ORDER BY id", (sid,)).fetchall()
 
 
 def _ism(s):
@@ -54,8 +77,11 @@ def nomi(slug):
 
 
 def ish_sonlari(conn):
-    return dict(conn.execute("SELECT student_id, COUNT(DISTINCT slug) FROM ishlar "
+    soni = dict(conn.execute("SELECT student_id, COUNT(DISTINCT slug) FROM ishlar "
                              "WHERE student_id IS NOT NULL GROUP BY student_id").fetchall())
+    for sid, n in conn.execute("SELECT student_id, COUNT(*) FROM fayllar WHERE tur='ish' GROUP BY student_id").fetchall():
+        soni[sid] = soni.get(sid, 0) + n
+    return soni
 
 
 def talaba_ishlari(conn, sid):
@@ -151,6 +177,54 @@ def register_ishlar(app, get_db, tozala):
             conn.commit()
         conn.close()
         return redirect("/ishlar")
+
+    @app.route("/student/<int:sid>/fayl", methods=["POST"])
+    def fayl_yuklash(sid):
+        if session.get("role") not in XODIM:
+            return redirect("/login")
+        if (request.content_length or 0) > FAYL_MAX + 100_000:
+            return "Fayl 4 MB dan katta. Kichikroq nusxasini yuklang.", 413
+        f, tur = request.files.get("fayl"), request.form.get("tur")
+        nom, izoh = tozala(request.form.get("nom"))[:200], tozala(request.form.get("izoh"))[:1000]
+        b = f.read(FAYL_MAX + 1) if f else b""
+        mime = _mime(b)
+        if len(b) > FAYL_MAX:
+            return "Fayl 4 MB dan katta. Kichikroq nusxasini yuklang.", 413
+        if not mime or tur not in FAYL_TURI or not nom:
+            return "Nomini yozing va PDF, JPG yoki PNG fayl tanlang.", 400
+        conn = get_db()
+        jadvallar(conn)
+        if conn.execute("SELECT 1 FROM students WHERE id=?", (sid,)).fetchone():
+            conn.execute("INSERT INTO fayllar (student_id, tur, nom, izoh, mime, data_b64) VALUES (?,?,?,?,?,?)",
+                         (sid, tur, nom, izoh, mime, base64.b64encode(b).decode()))
+            conn.commit()
+        conn.close()
+        return redirect(f"/student/{sid}#fayllar")
+
+    @app.route("/fayl/<int:fid>")
+    def fayl_korish(fid):
+        if session.get("role") not in XODIM:
+            return redirect("/login")
+        conn = get_db()
+        jadvallar(conn)
+        r = conn.execute("SELECT mime, data_b64 FROM fayllar WHERE id=?", (fid,)).fetchone()
+        conn.close()
+        if r is None:
+            return "Fayl topilmadi", 404
+        return Response(base64.b64decode(r["data_b64"]), mimetype=r["mime"],
+                        headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store"})
+
+    @app.route("/fayl/<int:fid>/ochir", methods=["POST"])
+    def fayl_ochirish(fid):
+        if session.get("role") not in XODIM:
+            return redirect("/login")
+        conn = get_db()
+        jadvallar(conn)
+        r = conn.execute("SELECT student_id FROM fayllar WHERE id=?", (fid,)).fetchone()
+        conn.execute("DELETE FROM fayllar WHERE id=?", (fid,))
+        conn.commit()
+        conn.close()
+        return redirect(f"/student/{r['student_id']}#fayllar" if r else "/ishlar")
 
     @app.route("/student/<int:sid>/baho", methods=["POST"])
     def talaba_bahosi(sid):

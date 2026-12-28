@@ -8,7 +8,7 @@ from eksponatlar import register_eksponatlar
 from namuna import register_namuna
 from baholash import MEZONLAR
 from baza import DOIMIY, PG_URL, get_db, yopish
-from ishlar import baho, ish_sonlari, jadvallar, register_ishlar, talaba_ishlari
+from ishlar import FAYL_TURI, baho, fayllar, ish_sonlari, jadvallar, register_ishlar, talaba_ishlari
 
 app = Flask(__name__)
 
@@ -264,8 +264,9 @@ def student_detail(student_id):
         return "Talaba topilmadi", 404
 
     ishlar, b = talaba_ishlari(conn, student_id), baho(conn, student_id)
+    fayl = fayllar(conn, student_id)
     conn.close()
-    return render_template("student.html", student=student, ishlar=ishlar, baho=b, mezonlar=MEZONLAR,
+    return render_template("student.html", student=student, ishlar=ishlar, baho=b, fayl=fayl, fayl_turi=FAYL_TURI, mezonlar=MEZONLAR,
                            xodim=session.get("role") in ("admin", "teacher"))
 
 
@@ -549,6 +550,7 @@ def admin_delete(student_id):
     # id qayta ishlatilsa, eski ishlar yangi talabaga o'tib ketmasin
     conn.execute("UPDATE ishlar SET student_id = NULL WHERE student_id = ?", (student_id,))
     conn.execute("DELETE FROM baholar WHERE student_id = ?", (student_id,))
+    conn.execute("DELETE FROM fayllar WHERE student_id = ?", (student_id,))
 
     conn.commit()
     conn.close()
@@ -569,6 +571,7 @@ def admin_delete_all():
     # Topshirilgan ishlar qoladi, faqat talabadan uziladi
     conn.execute("UPDATE ishlar SET student_id = NULL WHERE student_id IS NOT NULL")
     conn.execute("DELETE FROM baholar")
+    conn.execute("DELETE FROM fayllar")
     conn.execute("DELETE FROM students")
     conn.commit()
     conn.close()

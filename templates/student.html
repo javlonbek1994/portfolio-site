@@ -9,8 +9,17 @@
 <h2>Topshirilgan ishlar</h2>
 {% if ishlar %}{% if xodim %}{% for i in ishlar %}<details class="bh-il"><summary><span>{{ i.sana }}</span> {{ i.nom }}</summary><div class="bh-box" style="margin-top:0">{% for q, a in i.javob %}<b>{{ q }}</b><p class="bh-out">{{ a }}</p>{% endfor %}</div></details>{% endfor %}
 {% else %}<div class="bh-scroll"><table><tr><th>Ish</th><th>Mezon</th><th>Topshirilgan sana</th></tr>{% for i in ishlar %}<tr><td><b>{{ i.nom }}</b></td><td>{{ i.mezon }}</td><td>{{ i.sana }}</td></tr>{% endfor %}</table></div>{% endif %}
-{% else %}<p>Bu talaba hali ish topshirmagan.</p>{% endif %}
-{% if xodim %}<h2>Baholash</h2>
+{% elif not fayl %}<p>Bu talaba hali ish topshirmagan.</p>{% endif %}
+{% if xodim %}<div id="fayllar">{% for tk, tn in fayl_turi.items() %}{% set bor = fayl|selectattr('tur', 'equalto', tk)|list %}{% if bor %}<h2>{{ 'Yuklangan ishlar' if tk == 'ish' else 'Sertifikat va yutuqlar' }}</h2>
+<div class="bh-scroll"><table><tr><th>Nomi</th><th>Izoh</th><th></th></tr>{% for x in bor %}<tr><td><a href="/fayl/{{ x.id }}" target="_blank"><b>{{ x.nom }}</b></a></td><td>{{ x.izoh or '' }}</td><td><form method="POST" action="/fayl/{{ x.id }}/ochir" onsubmit="return confirm('Fayl butunlay o‘chirilsinmi?')"><button class="bh-btn alt" type="submit">O‘chirish</button></form></td></tr>{% endfor %}</table></div>{% if tk == 'sertifikat' %}<p class="bh-note">Sertifikatlar yutuq sifatida ko‘rsatiladi, tarixiy tafakkur bahosiga qo‘shilmaydi.</p>{% endif %}{% endif %}{% endfor %}</div>
+<h2>Fayl biriktirish</h2>
+<form class="bh-box" style="margin-top:0" method="POST" action="/student/{{ student.id }}/fayl" enctype="multipart/form-data">
+<label class="f" for="f_tur" style="margin-top:0">Turi</label><select id="f_tur" name="tur">{% for tk, tn in fayl_turi.items() %}<option value="{{ tk }}">{{ tn }}</option>{% endfor %}</select>
+<label class="f" for="f_nom">Nomi</label><input type="text" id="f_nom" name="nom" maxlength="200" required autocomplete="off">
+<label class="f" for="f_izoh">Izoh</label><small>Kim bergan, sanasi yoki ish mavzusi</small><input type="text" id="f_izoh" name="izoh" autocomplete="off">
+<label class="f" for="f_fayl">Fayl</label><small>PDF, JPG yoki PNG, 4 MB gacha</small><input type="file" id="f_fayl" name="fayl" accept=".pdf,.jpg,.jpeg,.png" required>
+<div class="bh-act"><button class="bh-btn" type="submit">Biriktirish</button></div></form>
+<h2>Baholash</h2>
 <form method="POST" action="/student/{{ student.id }}/baho">
 <div class="bh-scroll bh-rub"><table><tr><th>Mezon</th><th>Ko‘rsatkich</th><th>Ball</th></tr>
 {% for n, t in mezonlar %}{% set i = loop.index0 %}<tr><td><b>{{ n }}</b></td><td>{{ t }}</td><td>{% for b in (1,2,3) %}<label><input type="radio" name="m{{ i }}" value="{{ b }}" required{% if baho and baho.ballar[n] == b %} checked{% endif %}> {{ b }}</label>{% endfor %}</td></tr>{% endfor %}</table></div>
