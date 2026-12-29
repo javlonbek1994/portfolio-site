@@ -1,6 +1,8 @@
 """Namunaviy portfolio: metodik namuna, haqiqiy talaba ishi emas."""
 from flask import render_template
 
+from baholash import MUAMMOLI_NAMUNA
+
 ISHLAR = [
     ("Ko‘raman – O‘ylayman – So‘rayman", "Tahliliy, faoliyatli", "hikmatli-idish", [
         ("Ko‘raman", "Bo‘yi past, og‘zi keng, silindrsimon sopol idish. Sirtini qora yozuv aylanib o‘tgan. Siri bir necha joyda ko‘chgan, og‘zining chetida sopol ko‘rinib turibdi."),
@@ -17,6 +19,7 @@ ISHLAR = [
         ("O‘xshash tomonlari", "Ikkalasi Shahrisabzdan, ikkalasi ipak kashta, naqshida o‘simlik shakllari bor."),
         ("Farqning sababi", "So‘zanani ayollar uyda, sep uchun tikkan. Xalat esa kasbiy ustaxona ishiga xos. Demak, bir hunar ham oilada, ham buyurtma asosida yashagan."),
         ("Nimani isbotlay olmaydi?", "Ikki buyum butun Shahrisabz hunarmandchiligini ko‘rsatmaydi. Boshqa buyumlar va hujjatlar kerak.")]),
+    ("Muammoli vaziyat", "Tahliliy, empatik", None, MUAMMOLI_NAMUNA),
     ("“Davr odami nigohi”", "Empatik", "bobur-uchrashuvi", [
         ("Tarixiy shaxs", "Akbar saroyidagi rassom, 1590-yillar."),
         ("Uning sharoiti", "Voqeani ko‘rmagan, “Boburnoma” matniga tayangan. Buyurtmachi – Boburning nevarasi, shuning uchun bobosini munosib tasvirlashi kutilgan."),

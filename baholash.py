@@ -34,6 +34,20 @@ NAMUNA = {"besh-savol": {
         (1, "Idish juda qadimiy va chiroyli. U Samarqand boy shahar bo‘lganini ko‘rsatadi.", "Xulosa idishning o‘zidan kelib chiqmaydi, cheklov aytilmagan."),
     ]}}
 
+# "Muammoli vaziyat" uchun metodik namuna: talaba ishi emas, umumiy vaziyatga yozilgan
+MUAMMOLI_NAMUNA = [
+    ("Bir muallif yangi usul maktabini olqishlaydi, boshqasi qoralaydi. Demak, ulardan biri yolg‘on gapiryaptimi?",
+     "Shart emas. Olqishlagan muallif jadid ziyolisi yoki shunday maktab muallimi bo‘lishi mumkin: u ota-onalarni ishontirmoqchi. Qoralagan muallif eski maktab tarafdori bo‘lishi mumkin: u an’anani va o‘z obro‘sini himoya qiladi. Bu taxmin, chunki mualliflar ko‘rsatilmagan."),
+    ("Nega bitta maktab ikki xil baho olgan?",
+     "Mualliflar ikki xil mezon bilan qaragan bo‘lishi mumkin. Biri savod tez chiqishini, ikkinchisi diniy tarbiya va odat saqlanishini muhim deb biladi."),
+    ("Bir-biriga zid ikki manba bir narsada rozi bo‘lsa, bu fakt ishonchliroqmi?",
+     "Ha, ko‘pincha shunday. Ikkalasi ham yangi usul maktabi borligini va u eskisidan farq qilishini tan oladi. Zid tomonlar tasdiqlagani uchun bu fakt ishonchliroq. Lekin ikkalasi bir manbadan ko‘chirmaganini tekshirish kerak."),
+    ("Maktabning dars jadvali yoki o‘quvchilar ro‘yxati bu bahsni hal qila oladimi?",
+     "Qisman. Ular bahslashish uchun emas, ish yuritish uchun tuzilgan. Nima o‘qitilgani va nechta o‘quvchi bo‘lganini ko‘rsatadi, lekin ta’lim sifatini o‘zicha isbotlamaydi."),
+    ("Shu ikki manbaga tayanib, “yangi usul maktabi yaxshi bo‘lgan” deyish mumkinmi?",
+     "Yo‘q. Ular maktabning yaxshi yoki yomonligini emas, jamiyatda u haqda bahs bo‘lganini ko‘rsatadi. Ishonch darajasi: bahs borligiga yuqori, ta’lim sifatiga past."),
+]
+
 MOSLIK = [
     ("Kognitiv", "Kognitiv"),
     ("Manbaviy-tahliliy", "Tahliliy"),
@@ -297,7 +311,8 @@ def register_baholash(app):
         v = BARCHA.get(slug)
         if v is None:
             abort(404)
-        return render_template("baholash_vosita.html", slug=slug, v=v, eks=tanlangan(), namuna=NAMUNA.get(slug))
+        return render_template("baholash_vosita.html", slug=slug, v=v, eks=tanlangan(), namuna=NAMUNA.get(slug),
+                               savollar=MUAMMOLI_NAMUNA if slug == "muammoli" else None)
 
     @app.route("/natijalar")
     def natijalar():

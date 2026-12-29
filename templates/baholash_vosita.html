@@ -27,6 +27,10 @@
 <p style="margin-top:0">Manba: <a href="{{ namuna.havola }}">{{ namuna.manba }}</a>. Savol: “{{ namuna.savol }}”</p>
 {% for b, j, i in namuna.javoblar %}<p><b>{{ b }} ball.</b> {{ j }}<br><small>Izoh: {{ i }}</small></p>{% endfor %}
 <p class="bh-note">Bu metodik namuna, haqiqiy talaba ishi emas.</p></div></details>{% endif %}
+{% if savollar %}<h2 class="noprint" id="namuna">Namuna: muammoli savollar</h2>
+<p class="noprint">Avval savolga o‘zingiz javob bering, keyin ustiga bosib namunaviy javobni oching.</p>
+{% for s, j in savollar %}<details class="bh-il noprint"><summary><span>{{ loop.index }}.</span> {{ s }}</summary><div class="bh-box" style="padding:18px"><p style="margin:0">{{ j }}</p></div></details>{% endfor %}
+<p class="bh-note noprint">Bu metodik namuna, haqiqiy talaba ishi emas. Javoblar umumiy vaziyatga yozilgan, aniq tarixiy hujjatga tayanmaydi.</p>{% endif %}
 </div></section>
 <script src="{{ url_for('static', filename='baholash.js') }}"></script>
 <script>
