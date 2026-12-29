@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ m.nom }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/misollar">← Barcha misollar</a></p>
+<h1>{{ m.nom }}</h1>
+<p class="lead">{{ m.joy }}. Mavzu: {{ m.mavzu }} ({{ m.davr }}).</p>
+<div class="ek-juft" style="margin-top:22px">{% for r in m.rasm %}<figure><a href="{{ r.havola }}" target="_blank" rel="noopener noreferrer"><img src="{{ r.url }}" alt="{{ r.izoh }}"></a><figcaption><b>{{ r.izoh }}</b><br><small style="margin:0">{{ r.muallif }}, {{ r.lits }}, Wikimedia Commons</small></figcaption></figure>{% endfor %}</div>
+<h2>Auditoriyada: savol va taxmin</h2>
+<div class="bh-box" style="margin-top:0"><p style="margin:0 0 8px"><b>Muammoli savol.</b> {{ m.savol }}</p><p style="margin:0"><b>Talabaning taxmini.</b> {{ m.gipoteza }}</p></div>
+<h2>Muzeyda: dalil izlash</h2>
+<p style="margin-top:0">Asosiy eksponat: {{ m.eksponat }}.</p>
+<div class="bh-box" style="margin-top:0"><ul style="margin:0;padding-left:22px">{% for d in m.dalil %}<li>{{ d }}</li>{% endfor %}</ul></div>
+<h2>Manbaga besh savol: {{ m.manba }}</h2>
+<div class="bh-scroll"><table>{% for s in savollar %}<tr><td><b>{{ s }}</b></td><td>{{ m.javob[loop.index0] }}</td></tr>{% endfor %}</table></div>
+<h2>Boshqa manba bilan solishtirish</h2>
+<div class="bh-box" style="margin-top:0">{{ m.qiyos }}</div>
+<h2>Yana auditoriyada: xulosa va dars</h2>
+<div class="bh-scroll"><table>
+<tr><td><b>Dalillangan xulosa</b></td><td>{{ m.xulosa }}</td></tr>
+<tr><td><b>Nimani tekshirish kerak</b></td><td>{{ m.tekshir }}</td></tr>
+<tr><td><b>Davr odami nigohi</b></td><td>{{ m.empatiya }}</td></tr>
+<tr><td><b>Mikrodars</b></td><td>{{ m.dars }}</td></tr></table></div>
+<h2>Bu yerda qaysi komponent ishlaydi?</h2>
+<div class="bh-scroll"><table><tr><th>Komponent</th><th>Misoldagi qadam</th></tr>
+<tr><td><b>Kognitiv</b></td><td>Eksponat davri va mavzusini aniqlash, taxmin tuzish</td></tr>
+<tr><td><b>Manbaviy-tahliliy</b></td><td>Manbaga besh savol berish va uni boshqa manba bilan solishtirish</td></tr>
+<tr><td><b>Empatik-qadriyatli</b></td><td>“Davr odami nigohi” savoliga dalil bilan javob berish</td></tr>
+<tr><td><b>Refleksiv-metodik</b></td><td>Taxminni qayta ko‘rish, xulosa chegarasini aytish, mikrodars tuzish</td></tr></table></div>
+<p class="bh-note">Faoliyatli mezon shu to‘rttasini talaba muzeyda mustaqil bajara olishini o‘lchaydi.</p>
+<h2>Manbalar</h2>
+<ul>{% for n, u in m.manbalar %}<li><a href="{{ u }}" target="_blank" rel="noopener noreferrer">{{ n }}</a></li>{% endfor %}</ul>
+<div class="bh-act noprint"><a class="bh-btn" href="/baholash/besh-savol">“Manbaga besh savol” varag‘ini to‘ldirish</a><a class="bh-btn alt" href="/misollar/{{ keyingi.slug }}">Keyingi: {{ keyingi.nom }}</a></div>
+<p class="bh-note">Bu metodik namuna. U talaba ishi yoki tajriba-sinov natijasi emas.</p>
+</div></section>
+{% endblock %}

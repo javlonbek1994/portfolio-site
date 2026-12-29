@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Muzey misollari{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/museum">← Virtual muzey</a></p>
+<h1>Muzey misollari</h1>
+<p class="lead">Olti doimiy muzey, har birida bitta to‘liq “Auditoriya–Muzey–Auditoriya” mashg‘uloti namunasi.</p>
+<div class="ek-grid" style="margin-top:26px">
+{% for m in misol %}<article class="ek"><a href="/misollar/{{ m.slug }}"><img src="{{ m.rasm[0].url }}" alt="{{ m.rasm[0].izoh }}" loading="lazy"><h3>{{ m.nom }}</h3></a>
+<p>{{ m.mavzu }}. {{ m.davr }}</p><p style="margin-top:auto"><b>{{ m.savol }}</b></p></article>
+{% endfor %}</div>
+<p class="bh-note">Bular o‘qituvchi uchun metodik namunalar, talaba ishi yoki tajriba-sinov natijasi emas. Bo‘lim 2026-yil 29-dekabrda qo‘shilgan. Rasmlar: Wikimedia Commons, muallif va litsenziya har bir sahifada ko‘rsatilgan.</p>
+</div></section>
+{% endblock %}
