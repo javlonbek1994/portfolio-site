@@ -11,17 +11,15 @@
     <h1>Refleksiya markazi</h1>
 
     <p>
-        Talabalar pedagogik va ilmiy faoliyati bo‘yicha refleksiya yozadi.
-        Tizim refleksiyani avtomatik tahlil qiladi va 20 ballik mezon asosida
-        baholaydi.
+        Talaba mashg‘ulotdan keyin o‘z fikrlash jarayonini tahlil qiladi:
+        dastlabki taxmini qanday o‘zgardi, qaysi dalil ishontirdi va bu
+        tajribadan maktab darsida qanday foydalanadi.
     </p>
 </div>
 
-{% if score is not none %}
+{% if saqlandi %}
 <div class="score-alert">
     Refleksiya muvaffaqiyatli saqlandi.
-    Sizning avtomatik bahoyingiz:
-    <strong>{{ score }}/20</strong>
 </div>
 {% endif %}
 
@@ -79,14 +77,13 @@
 
                 <textarea
                     name="text"
-                    placeholder="Tajriba, xulosa, muammo, yechim va rivojlanish rejalaringiz haqida yozing..."
-                    required>
-                </textarea>
+                    placeholder="Dastlabki taxminim qanday o‘zgardi? Qaysi dalil meni ishontirdi? Bu tajribadan darsda qanday foydalanaman?"
+                    required></textarea>
 
             </div>
 
             <button type="submit" class="admin-btn full">
-                Refleksiyani saqlash va baholash
+                Refleksiyani saqlash
             </button>
 
         </form>
@@ -119,38 +116,27 @@
 
 </section>
 
-        <div class="rubric-item">
-            <strong>Matn uzunligi</strong>
-            <span>5 ball</span>
-        </div>
+        {% for nom, tavsif in mezonlar %}
+        <p class="rubric-note" style="margin-bottom:20px;"><strong>{{ nom }} mezon.</strong> {{ tavsif }}</p>
+        {% endfor %}
 
+        {% for ball, tavsif in ballar %}
         <div class="rubric-item">
-            <strong>Tajriba va xulosa</strong>
-            <span>5 ball</span>
+            {{ tavsif }}
+            <span style="flex:none;margin-left:12px;">{{ ball }} ball</span>
         </div>
-
-        <div class="rubric-item">
-            <strong>Muammo va yechim</strong>
-            <span>5 ball</span>
-        </div>
-
-        <div class="rubric-item">
-            <strong>Kelgusi reja va rivojlanish</strong>
-            <span>5 ball</span>
-        </div>
+        {% endfor %}
 
         <div class="rubric-note">
-
             <p>
-                Maksimal baho:
-                <strong>20 ball</strong>
+                Har bir mezon 1–3 ball bilan baholanadi. Matn uzunligi va yozish
+                tezligi baholanmaydi, fikrning dalillangani muhim.
             </p>
-
             <p>
-                Ushbu natija talabaning refleksiv kompetensiyasini
-                baholash uchun ishlatiladi.
+                Bu sahifa mashq uchun. Baholanadigan ish
+                <a href="/baholash/kundalik">refleksiv hisobot</a> shaklida bajariladi,
+                to‘liq mezonlar <a href="/baholash">Baholash</a> sahifasida.
             </p>
-
         </div>
 
     </div>

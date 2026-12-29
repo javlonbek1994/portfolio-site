@@ -6,7 +6,7 @@ import pandas as pd
 
 from eksponatlar import register_eksponatlar
 from namuna import register_namuna
-from baholash import MEZONLAR
+from baholash import BALLAR, MEZONLAR
 from baza import DOIMIY, PG_URL, get_db, yopish
 from ishlar import FAYL_TURI, baho, fayllar, ish_sonlari, jadvallar, register_ishlar, talaba_ishlari
 
@@ -295,47 +295,31 @@ def achievements():
 
 @app.route("/reflection", methods=["GET", "POST"])
 def reflection():
-    score = None
+    # Avtomatik ball qo'yilmaydi: dissertatsiya bo'yicha refleksiya 1-3 balli
+    # shkalada, faoliyatli va refleksiv mezonlar asosida baholanadi.
+    saqlandi = False
 
     if request.method == "POST":
-        student_name = request.form.get("student_name")
-        reflection_type = request.form.get("reflection_type")
-        text = request.form.get("text", "")
-
-        reflection_score = 0
-        text_lower = text.lower()
-
-        if len(text) >= 300:
-            reflection_score += 5
-
-        if "tajriba" in text_lower or "xulosa" in text_lower:
-            reflection_score += 5
-
-        if "muammo" in text_lower or "yechim" in text_lower:
-            reflection_score += 5
-
-        if "reja" in text_lower or "rivojlanish" in text_lower:
-            reflection_score += 5
-
         conn = get_db()
 
         conn.execute("""
             INSERT INTO reflections
-            (student_name, reflection_type, text, score)
-            VALUES (?, ?, ?, ?)
+            (student_name, reflection_type, text)
+            VALUES (?, ?, ?)
         """, (
-            student_name,
-            reflection_type,
-            text,
-            reflection_score
+            request.form.get("student_name"),
+            request.form.get("reflection_type"),
+            request.form.get("text", "")
         ))
 
         conn.commit()
         conn.close()
 
-        score = reflection_score
+        saqlandi = True
 
-    return render_template("reflection.html", score=score)
+    mezonlar = [m for m in MEZONLAR if m[0] in ("Faoliyatli", "Refleksiv")]
+    return render_template("reflection.html", saqlandi=saqlandi,
+                           mezonlar=mezonlar, ballar=BALLAR)
 
 
 @app.route("/diagnostic")
