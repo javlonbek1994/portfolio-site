@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}O‘zbekiston virtual muzeylari{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='baholash.css') }}">
+<style>
+.mz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:14px}
+.mz{background:#fff;border:1px solid #dbe4fb;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.mz[hidden],.mz-g[hidden]{display:none}
+.mz h3{margin:0;font-size:18px;line-height:1.3}.mz p{margin:0}
+.mz-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.mz-l a{background:#3451b2;color:#fff;border-radius:9px;padding:10px 14px;font-weight:700;text-decoration:none;font-size:15px}
+.mz-l a+a{background:#fff;color:#3451b2;box-shadow:inset 0 0 0 1px #3451b2}
+.mz-g{margin-top:34px}.mz-g h2{margin:0}
+#islom-markazi{scroll-margin-top:90px}
+</style>
+<section class="bh"><div class="bh-in">
+<p class="noprint"><a href="/museum">← Virtual muzey</a></p>
+<h1>O‘zbekiston virtual muzeylari</h1>
+<p class="lead">{{ soni }} ta muzey va tarixiy yodgorlik. Muzeyni oching, topshiriqni bajaring va “Manbaga besh savol” varaqasini to‘ldiring.</p>
+
+<div class="bh-box" id="islom-markazi"><h2 style="margin-top:0">Islom sivilizatsiyasi markazi, Toshkent</h2>
+<p>Doimiy ekspozitsiya: Qur’on zali, islomdan avvalgi davr sivilizatsiyalari, Birinchi Renessans, Ikkinchi Renessans, Yangi O‘zbekiston va ilmiy kutubxona.</p>
+<p><b>Topshiriq:</b> markaz sahifasida Usmon Mushafi VII asrga oid deyilgan. Qo‘lyozmaning yoshi qanday aniqlanadi: yozuv uslubi, teri tahlili yoki rivoyat orqalimi? Har bir usulning ishonchli va zaif tomonini yozing.</p>
+<div class="mz-l">{% for t, h in markaz %}<a href="{{ h }}" target="_blank" rel="noopener noreferrer">{{ t }}</a>{% endfor %}</div></div>
+
+<div class="bh-box noprint"><label class="f" for="mq" style="margin-top:0">Muzey qidirish</label><input type="text" id="mq" placeholder="Masalan: Samarqand, Bobur, san’at" autocomplete="off"><p id="ms" role="status" class="bh-note" style="margin-bottom:0"></p></div>
+
+{% for nom, ro in guruh %}<div class="mz-g"><h2>{{ nom }}</h2><div class="mz-grid">
+{% for m in ro %}<article class="mz" data-q="{{ (nom ~ ' ' ~ m[0] ~ ' ' ~ m[1])|lower }}"><h3>{{ m[0] }}</h3><p>{{ m[1] }}</p><p><b>Topshiriq:</b> {{ m[2] }}</p>
+<div class="mz-l">{% for t, h in m[3] %}<a href="{{ h }}"{% if h[0] != '/' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ t }}</a>{% endfor %}</div></article>
+{% endfor %}</div></div>
+{% endfor %}
+
+<div class="bh-act noprint"><a class="bh-btn" href="/baholash/besh-savol">“Manbaga besh savol” varaqasi</a></div>
+<p class="bh-note">360° ko‘rinishlar tashqi saytlarda ochiladi: uzbekistan360.uz, nazzar.uz va muzeylarning o‘z sahifalari. Madaniy meros agentligining yagona platformasi: <a href="https://360.museums.uz" target="_blank" rel="noopener noreferrer">360.museums.uz</a>. Tavsif va topshiriqlar platforma uchun tuzilgan.</p>
+</div></section>
+<script>
+(function(){
+  var E=[].slice.call(document.querySelectorAll('.mz')),G=[].slice.call(document.querySelectorAll('.mz-g')),q=document.getElementById('mq'),s=document.getElementById('ms');
+  function norm(t){return t.toLowerCase().replace(/[‘’ʻʼ`']/g,'').trim();}
+  q.addEventListener('input',function(){var v=norm(q.value),c=0;E.forEach(function(e){var ok=!v||norm(e.dataset.q).indexOf(v)>=0;e.hidden=!ok;if(ok)c++;});
+    G.forEach(function(g){g.hidden=!g.querySelector('.mz:not([hidden])');});s.textContent=v?(c?c+' ta topildi':'Topilmadi. Boshqa so‘z yozib ko‘ring.'):'';});
+})();
+</script>
+{% endblock %}

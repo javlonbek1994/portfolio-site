@@ -6,6 +6,7 @@ import pandas as pd
 
 from eksponatlar import register_eksponatlar
 from misollar import register_misollar
+from muzeylar import register_muzeylar
 from namuna import register_namuna
 from baholash import BALLAR, MEZONLAR
 from baza import DOIMIY, PG_URL, get_db, yopish
@@ -574,6 +575,7 @@ from baholash import register_baholash
 register_baholash(app)
 register_eksponatlar(app)
 register_misollar(app)
+register_muzeylar(app)
 register_namuna(app)
 
 register_ishlar(app, get_db, tozala)
